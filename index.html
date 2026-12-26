@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מבוא לבינה מלאכותית</title>
+<meta name="claude:search" content="לומדה אינטראקטיבית בעברית למתחילים: מבוא לבינה מלאכותית, בחמישה מודולים. הלומד צופה בסרטונים קצרים, לוחץ על נקודות בצילומי מסך מודרכים, עונה על שאלות תרחיש ומתרגל כתיבת פרומפטים בסימולטור עם משוב מיידי. עיצוב לילי של מפת כוכבים.">
+<meta name="description" content="קורס דיגיטלי אינטראקטיבי למתחילים: מה זה בינה מלאכותית, איך מנסחים בקשה טובה, איזה כלי מתאים לכל משימה ואיך משתמשים בו בבטחה.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:title" content="מבוא לבינה מלאכותית – קורס דיגיטלי למתחילים">
+<meta property="og:description" content="5 מודולים קצרים עם סרטונים, סימולטור לכתיבת פרומפטים ושאלות תרחיש. פותח על ידי הדר בן שוע - למידה במרחב הדיגיטלי.">
+<meta property="og:url" content="https://hadarbenshoa.github.io/ai-intro-course/">
+<meta property="og:image" content="https://hadarbenshoa.github.io/ai-intro-course/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="מבוא לבינה מלאכותית – הדר בן שוע">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://hadarbenshoa.github.io/ai-intro-course/og.jpg">
+<link rel="artifact-thumbnail" href="og.jpg">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0f24;--card:#131a36;--card2:#1a2348;--line:#2b3670;--ink:#eef1ff;--muted:#b4bce0;--accent:#8fb4ff;--gold:#ffd27a;--ok:#5fe0a6;--warn:#ffd166;--bad:#ff9a9a;--ctx:#6fb2ff;--task:#ffa35c;--fmt:#5fe0a6}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Rubik,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+body::before,body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(1.5px 1.5px at 12% 18%,#fff9,transparent),radial-gradient(1px 1px at 33% 72%,#fff8,transparent),radial-gradient(1.5px 1.5px at 58% 28%,#fffa,transparent),radial-gradient(1px 1px at 81% 64%,#fff7,transparent),radial-gradient(2px 2px at 91% 12%,#ffe7b3cc,transparent),radial-gradient(1px 1px at 6% 88%,#fff8,transparent),radial-gradient(1.5px 1.5px at 46% 92%,#fff6,transparent),radial-gradient(1px 1px at 70% 8%,#fff9,transparent);background-size:420px 420px}
+body::after{background-size:610px 610px;background-position:120px 80px;animation:tw 6s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.25}to{opacity:.9}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+button{font:inherit;cursor:pointer}
+button:focus-visible,textarea:focus-visible,a:focus-visible,video:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{position:relative;z-index:1;max-width:780px;margin:0 auto;padding:16px 16px 120px}
+h1,h2,h3{line-height:1.15;margin:0 0 .5em}
+h1{font-size:clamp(32px,6vw,48px)}h2{font-size:clamp(24px,4.4vw,32px)}h3{font-size:20px}
+p{margin:0 0 .8em}
+.muted{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.btn{border:0;border-radius:999px;padding:12px 24px;min-height:44px;background:var(--gold);color:#1b1400;font-weight:700}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:default}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.menu{flex:none;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:44px;font-size:15px}
+.top .brand{font-weight:700;font-size:15px;color:var(--muted);flex:none}
+.bar{flex:1;height:8px;border-radius:9px;background:#ffffff14;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--gold));transition:width .4s}
+.step{font-size:14px;color:var(--muted);flex:none}
+.nav{position:fixed;inset:auto 0 0 0;z-index:5;background:#0a0f24ee;border-top:1px solid var(--line);backdrop-filter:blur(6px)}
+.nav .in{max-width:780px;margin:0 auto;padding:12px 16px;display:flex;justify-content:space-between;gap:12px}
+.logo{display:block;width:min(340px,80%);margin:4px auto 0;background:#fff;border-radius:18px;padding:6px 10px;box-shadow:0 10px 40px #0006}
+.credit{text-align:center;color:var(--muted);font-size:14px;margin-top:24px}
+</style>
+<div class="wrap">
+  <div class="top" id="top" hidden>
+    <button class="menu" id="menuBtn" aria-label="חזרה לתפריט הקורס">☰ תפריט</button>
+    <span class="brand">מודול <span id="modNum"></span></span>
+    <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
+    <span class="step" id="stepTxt"></span>
+  </div>
+  <main id="stage" aria-live="polite"></main>
+</div>
+<nav class="nav" id="nav" hidden>
+  <div class="in">
+    <button class="btn" id="nextBtn">הבא ←</button>
+    <button class="btn ghost" id="prevBtn">→ הקודם</button>
+  </div>
+</nav>
+
+<style>
+.hero{display:grid;gap:18px;padding:12px 0 8px}
+.orbit{position:relative;height:200px;border-radius:22px;background:radial-gradient(circle at 50% 55%,#26336e 0,#121a3d 55%,transparent 72%);display:grid;place-items:center;overflow:hidden}
+.orbit .core{width:94px;height:94px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6d6,#ffd27a 45%,#d9902f);box-shadow:0 0 60px #ffd27a77;display:grid;place-items:center;font-weight:700;color:#3b2500;font-size:28px}
+.orbit .ring{position:absolute;border:1px dashed #8fb4ff55;border-radius:50%}
+.orbit .dot{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+.mods{display:grid;gap:12px;margin-top:20px;padding:0;list-style:none}
+.mod{display:flex;align-items:center;gap:14px;padding:16px 18px}
+.mod .n{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--gold);color:#1b1400}
+.mod.done .n{background:var(--ok);color:#052016}
+.mod .t{flex:1}
+.mod .t b{display:block}
+.mod .t small{color:var(--muted);font-size:14px}
+</style>
+
+<style>
+.scr h2{margin-top:6px}
+.kicker{color:var(--gold);font-weight:500;font-size:15px;margin-bottom:6px}
+.scene{display:grid;gap:12px;margin:18px 0}
+.bub{position:relative;padding:14px 18px;border-radius:18px;background:var(--card2);border:1px solid var(--line);max-width:92%}
+.bub.me{justify-self:start;border-start-start-radius:4px}
+.bub.ai{justify-self:end;background:#1e2a5a;border-end-end-radius:4px}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:8px;padding:2px 8px;margin-inline-start:6px}
+.bad-t{background:#ff9a9a22;color:var(--bad)}.ok-t{background:#5fe0a622;color:var(--ok)}
+.blocks{display:grid;gap:10px;margin:16px 0}
+.blk{text-align:start;border-radius:16px;padding:16px 18px;border:2px solid;background:var(--card);color:var(--ink);min-height:44px}
+.blk b{font-size:19px}
+.blk .ex{display:none;margin-top:8px;color:var(--muted)}
+.blk[aria-expanded=true] .ex{display:block}
+.c-ctx{border-color:var(--ctx)}.c-task{border-color:var(--task)}.c-fmt{border-color:var(--fmt)}
+.hl-ctx{background:#6fb2ff2b;border-bottom:2px solid var(--ctx)}
+.hl-task{background:#ffa35c2b;border-bottom:2px solid var(--task)}
+.hl-fmt{background:#5fe0a62b;border-bottom:2px solid var(--fmt)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;color:var(--muted);margin-top:10px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .l1::before{background:var(--ctx)}.legend .l2::before{background:var(--task)}.legend .l3::before{background:var(--fmt)}
+.ba{display:grid;gap:12px;margin:16px 0}
+.ba .card h3{font-size:16px;color:var(--muted)}
+.ba .after{border-color:var(--ok)}
+.flips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+.flip{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:16px 10px;min-height:130px;color:var(--ink);display:grid;place-items:center;text-align:center}
+.flip .ic{font-size:30px;line-height:1}
+.flip b{display:block;margin-top:6px}
+.flip.on{border-color:var(--gold);background:#2a2a4a}
+.flip .back{display:none;color:var(--gold);font-weight:700}
+.flip.on .front{display:none}.flip.on .back{display:block}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
+.cols .card h3{display:flex;gap:8px;align-items:center}
+.cols ul{margin:0;padding-inline-start:18px;color:var(--muted);font-size:15px}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.choice{background:var(--card);border:2px solid var(--line);color:var(--ink);border-radius:14px;padding:12px;min-height:44px;font-weight:500}
+.choice.pick{border-color:var(--gold)}
+.prob{display:grid;gap:8px;margin-top:12px}
+.prob div{display:grid;grid-template-columns:4.5em 1fr 3em;gap:10px;align-items:center;font-size:15px}
+.prob i{display:block;height:12px;border-radius:6px;background:var(--accent);width:0;transition:width .8s}
+.prob .top1 i{background:var(--gold)}
+.icons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+.icons div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center;font-size:15px;position:relative}
+.icons div span{display:block;font-size:26px}
+.icons div::after{content:"!";position:absolute;top:6px;left:8px;width:20px;height:20px;border-radius:50%;background:var(--warn);color:#2a1d00;font-size:13px;font-weight:700;display:grid;place-items:center}
+.drawer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0;background:#3b2a1d;border-radius:18px;padding:16px;border-bottom:10px solid #2a1d14}
+.drawer div{background:#f6efe2;color:#3b2a1d;border-radius:12px;padding:14px 8px;text-align:center;font-weight:700;font-size:15px}
+.drawer div span{display:block;font-size:28px}
+.scale{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;text-align:center;margin:16px 0;width:100%;color:var(--ink)}
+.scale .beam{height:8px;background:var(--gold);border-radius:4px;margin:30px auto 0;width:70%;transform:rotate(-12deg);transition:transform .8s}
+.scale.on .beam{transform:none}
+.scale .post{width:8px;height:60px;background:var(--gold);margin:0 auto;border-radius:4px}
+.cards3{display:grid;gap:10px;margin:16px 0}
+.cards3 .card{display:flex;gap:14px;align-items:flex-start}
+.cards3 .num{flex:none;width:36px;height:36px;border-radius:50%;background:var(--gold);color:#1b1400;font-weight:700;display:grid;place-items:center}
+.nolist{display:grid;gap:8px;margin:14px 0;padding:0;list-style:none}
+.nolist li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.nolist li::before{content:"✗";color:#ff6b6b;font-weight:700;margin-inline-end:10px}
+@media(max-width:520px){.flips,.icons,.drawer{grid-template-columns:repeat(3,minmax(0,1fr));font-size:14px}.cols{grid-template-columns:1fr}}
+</style>
+
+<style>
+.vid{width:100%;aspect-ratio:16/9;border-radius:18px;background:#000;border:1px solid var(--line);display:block}
+details.tr{margin-top:12px}
+details.tr summary{cursor:pointer;color:var(--accent);min-height:44px;display:flex;align-items:center}
+.sc{display:grid;gap:8px;margin-top:8px;font-size:15px}
+.sc div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.sc b{color:var(--gold);font-weight:500}
+</style>
+
+<style>
+.mock{position:relative;border-radius:16px;border:1px solid #c9d0e6;background:#f6f7fb;color:#1b2033;font-size:14px;margin:16px 0}
+.mock.chat{display:grid;grid-template-columns:30% 1fr;min-height:320px}
+.mock .side{background:#e8ebf5;padding:12px;display:flex;flex-direction:column;gap:8px;position:relative;border-radius:0 16px 16px 0}
+.mock .logo{font-weight:700;color:#3a4bb0;margin-bottom:4px}
+.mock .newc{position:relative;background:#3a4bb0;color:#fff;border-radius:10px;padding:8px;text-align:center;font-weight:500}
+.mock .hist{position:relative;display:grid;gap:6px;margin-top:6px}
+.mock .hist div{background:#fff;border-radius:8px;padding:6px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}
+.mock .main{display:flex;flex-direction:column;padding:12px;gap:10px}
+.mock .hd{background:#e8ebf5;padding:8px 12px;font-weight:700;color:#3a4bb0;border-radius:16px 16px 0 0}
+.mock .q{align-self:flex-start;background:#dfe4ff;border-radius:12px;padding:8px 12px;max-width:90%;position:relative}
+.mock .a{position:relative;background:#fff;border-radius:12px;padding:10px 12px;border:1px solid #e1e4ef}
+.mock .tools{display:flex;gap:12px;margin-top:6px;color:#6a7190;font-size:16px;position:relative}
+.mock .inp{position:relative;margin-top:auto;display:flex;gap:8px;align-items:center;background:#fff;border:1px solid #c9d0e6;border-radius:14px;padding:8px 10px}
+.mock .inp span{flex:1;color:#8a90a8}
+.mock .send{position:relative;flex:none;width:34px;height:34px;border-radius:50%;background:#3a4bb0;color:#fff;display:grid;place-items:center}
+.mock .mic{position:relative;flex:none;width:34px;height:34px;border-radius:50%;background:#e8ebf5;color:#3a4bb0;display:grid;place-items:center}
+.mock .chips{display:flex;flex-wrap:wrap;gap:6px;position:relative}
+.mock .chips span{background:#fff;border:1px solid #c9d0e6;border-radius:999px;padding:4px 10px;font-size:12px}
+.mock .lnk{position:relative;background:#fff;border-radius:10px;padding:8px 10px}
+.mock .lnk small{display:block;color:#7a809a;font-size:11px;position:relative}
+.mock .lnk b{display:block;color:#2346c8;font-weight:500}
+.mock .lnk i{display:block;height:6px;border-radius:3px;background:#dde1ee;margin-top:6px;width:80%}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
+.pair .mock{margin:0}
+.pair .ttl{font-weight:700;color:var(--muted);font-size:14px;margin-bottom:4px}
+.imggrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;position:relative}
+.cake{position:relative;aspect-ratio:1;border-radius:10px;display:grid;place-items:end center;padding-bottom:16%;overflow:visible}
+.cake .body{width:62%;height:38%;border-radius:6px 6px 4px 4px;position:relative;background:#fff3;border-top:6px solid #fff8}
+.cake .cand{position:absolute;top:-34%;left:0;right:0;display:flex;justify-content:center;gap:4%}
+.cake .cand i{width:5%;height:100%;min-height:10px;background:#fff;border-radius:2px;position:relative}
+.cake .cand i::before{content:"";position:absolute;top:-7px;left:-2px;right:-2px;height:7px;border-radius:50% 50% 40% 40%;background:#ffcf4a}
+.ratio{display:flex;gap:6px;position:relative}
+.ratio span{border:1px solid #c9d0e6;border-radius:8px;padding:2px 10px;background:#fff;font-size:12px}
+.ratio span.on{background:#3a4bb0;color:#fff;border-color:#3a4bb0}
+.file{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #c9d0e6;border-radius:10px;padding:6px 10px;position:relative;font-size:13px}
+.file .pdf{background:#e0413a;color:#fff;font-size:10px;font-weight:700;border-radius:4px;padding:2px 4px}
+.tog{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:12px;position:relative}
+.tog .sw{flex:none;width:44px;height:24px;border-radius:12px;background:#3a4bb0;position:relative}
+.tog .sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff}
+.tog .del{color:#c03030;font-weight:700}
+.hs{position:absolute;z-index:2;width:30px;height:30px;border-radius:50%;border:0;background:#ff4f7a;color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center;box-shadow:0 0 0 0 #ff4f7a99;animation:pulse 1.8s infinite;padding:0}
+.hs.seen{background:#7a86b8;animation:none}
+@keyframes pulse{70%{box-shadow:0 0 0 12px #ff4f7a00}100%{box-shadow:0 0 0 0 #ff4f7a00}}
+.hsinfo{min-height:84px}
+.hsinfo b{color:var(--gold)}
+@media(max-width:560px){.mock.chat{grid-template-columns:34% 1fr;font-size:12px}.pair{grid-template-columns:1fr}.imggrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+
+<style>
+.match .tasks{display:grid;gap:8px;margin:12px 0}
+.match .task{text-align:start;background:var(--card);border:2px solid var(--line);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:44px}
+.match .task.sel{border-color:var(--gold);background:#2a2a4a}
+.match .bins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.match .bin{background:var(--card2);border:2px dashed var(--accent);color:var(--ink);border-radius:14px;padding:12px 8px;min-height:120px;text-align:center;display:flex;flex-direction:column;gap:6px;align-items:stretch}
+.match .bin b{font-size:16px}
+.match .bin small{display:block;background:#5fe0a622;color:var(--ok);border-radius:8px;padding:4px 6px;font-size:12px}
+.mfb{min-height:30px;margin-top:10px;font-size:15px}
+</style>
+
+<style>
+.q-text{font-size:18px;font-weight:500;margin-bottom:14px}
+.opts{display:grid;gap:10px}
+.opt{text-align:start;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:14px 16px;min-height:44px}
+.opt:hover{border-color:var(--accent)}
+.opt.right{border-color:var(--ok);background:#5fe0a614}
+.opt.wrong{border-color:var(--bad);background:#ff9a9a12}
+.fb{margin-top:6px;font-size:15px;color:var(--muted)}
+.opt.right .fb b{color:var(--ok)}.opt.wrong .fb b{color:var(--bad)}
+</style>
+
+<style>
+.sim .task{border-inline-start:4px solid var(--gold);background:var(--card2);padding:14px 16px;border-radius:12px;margin:12px 0 16px}
+.sim .prev{background:#1e2a5a;border-radius:14px;padding:12px 14px;margin-bottom:12px;font-size:15px}
+.sim .prev small{display:block;color:var(--muted);margin-bottom:4px}
+.sim textarea{width:100%;min-height:130px;resize:vertical;border-radius:14px;border:1px solid var(--line);background:#0e1430;color:var(--ink);font-size:16px;line-height:1.6;font-family:inherit;padding:14px}
+.sim .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center}
+.attach{border:2px dashed var(--accent);background:transparent;color:var(--accent);border-radius:999px;padding:10px 18px;min-height:44px}
+.attach.on{border-style:solid;background:#8fb4ff22}
+.attach.pulse{animation:pulse 1.8s infinite}
+.sfb{margin-top:16px;display:grid;gap:10px}
+.sfb .box{border-radius:14px;padding:14px 16px;border:1px solid var(--line);background:var(--card)}
+.sfb .hint{border-color:#ffd16677;background:#ffd1660f}
+.sfb .red{border-color:#ff9a9a88;background:#ff9a9a10}
+.sfb .good{border-color:var(--ok);background:#5fe0a612}
+.found{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.found span{font-size:13px;border-radius:999px;padding:2px 10px;background:#5fe0a622;color:var(--ok)}
+.out{background:#f6f7fb;color:#1b2033;border-radius:14px;padding:14px 16px;font-size:15px}
+.out .who{font-weight:700;color:#3a4bb0;font-size:13px;margin-bottom:4px}
+.out p{margin:0 0 .5em}
+.note{font-size:14px;color:var(--muted)}
+.example{background:var(--card2);border-radius:14px;padding:14px 16px;line-height:1.9}
+details.letter{background:#f3efe4;color:#2a2416;border-radius:12px;padding:6px 16px 12px;font-size:15px;margin-bottom:12px}
+details.letter summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.sum{list-style:none;padding:0;display:grid;gap:12px;margin:18px 0}
+.sum li{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px;opacity:0;transform:translateY(8px);animation:in .5s forwards}
+.sum li::before{content:"✓";flex:none;width:28px;height:28px;border-radius:50%;background:var(--ok);color:#052016;display:grid;place-items:center;font-weight:700}
+@keyframes in{to{opacity:1;transform:none}}
+.final{text-align:center;padding:20px 0}
+.final .medal{width:120px;height:120px;border-radius:50%;margin:0 auto 18px;background:radial-gradient(circle at 35% 30%,#fff6d6,#ffd27a 45%,#d9902f);box-shadow:0 0 70px #ffd27a77;display:grid;place-items:center;font-size:46px;color:#3b2500;font-weight:700}
+.final .score{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 18px;margin:8px 0 16px}
+</style>
+
+<script>
+// ENGINE START
+const HEB='\u05D0-\u05EA';
+function norm(s){
+  return String(s||'').replace(/[\u0591-\u05C7]/g,'')
+    .replace(/ם/g,'מ').replace(/ן/g,'נ').replace(/ץ/g,'צ').replace(/ף/g,'פ').replace(/ך/g,'כ')
+    .replace(/["'״׳`]/g,'').replace(/\s+/g,' ').trim().toLowerCase();
+}
+function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
+function termRe(t){
+  const exact=t.startsWith('=');
+  const w=norm(exact?t.slice(1):t);
+  const body=w.split(' ').map(escRe).join('\\s*');
+  return new RegExp('(^|[^'+HEB+'a-z0-9])[והבלמשכ]{0,3}-?'+body+(exact?'(?=$|[^'+HEB+'a-z0-9])':''));
+}
+function has(text,t){return termRe(t).test(text);}
+function words(text){return norm(text).split(' ').filter(Boolean).length;}
+function checkCrit(c,raw,state){
+  const t=norm(raw);
+  switch(c.type){
+    case 'anyOf':{
+      let n=(c.terms||[]).filter(x=>has(t,x)).length;
+      n+=(c.patterns||[]).filter(p=>new RegExp(p).test(t)).length;
+      return n>=(c.min||1);}
+    case 'countOf':return c.groups.filter(g=>g.some(x=>has(t,x))).length>=c.min;
+    case 'allGroups':return c.groups.every(g=>g.some(x=>has(t,x)));
+    case 'noneOf':return !(c.terms||[]).some(x=>has(t,x)) && !(c.patterns||[]).some(p=>new RegExp(p).test(t));
+    case 'custom':return c.fn(raw,t,state);
+  }
+  return false;
+}
+function evaluate(ex,raw,state){
+  state=state||{};
+  if(ex.minWords && words(raw)<ex.minWords && !(state.flags&&state.flags.attached)) return {tooShort:true};
+  const map={};
+  ex.criteria.forEach(c=>map[c.id]=checkCrit(c,raw,state));
+  return {tooShort:false,map};
+}
+function feedback(ex,ev){
+  if(ev.tooShort) return {kind:'short'};
+  const byId=Object.fromEntries(ex.criteria.map(c=>[c.id,c]));
+  const req=ex.required||ex.criteria.map(c=>c.id);
+  const failed=req.filter(id=>!ev.map[id]);
+  const alwaysFailed=(ex.always||[]).filter(id=>!ev.map[id]);
+  const found=ex.criteria.filter(c=>ev.map[c.id]&&req.includes(c.id)).map(c=>c.name);
+  if(!failed.length) return {kind:'success',warn:alwaysFailed.map(id=>byId[id])};
+  if(ex.special){const s=ex.special(ev.map,byId);if(s) return {kind:'special',msg:s,warn:alwaysFailed.map(id=>byId[id])};}
+  if(failed.length>=(ex.focusAt||3)){
+    const first=ex.hintOrder.find(id=>failed.includes(id));
+    return {kind:'focus',hints:[byId[first]],warn:alwaysFailed.filter(id=>id!==first).map(id=>byId[id])};
+  }
+  return {kind:'almost',found,hints:ex.hintOrder.filter(id=>failed.includes(id)).map(id=>byId[id]),warn:alwaysFailed.filter(id=>!failed.includes(id)).map(id=>byId[id])};
+}
+const INGR=[['ביצים','ביצה'],['גבינה'],['עגבני'],['פלפל'],['בצל'],['שמנת']];
+const EXAMPLE_NOTE='זו דוגמה. בכלי אמיתי התשובה תהיה קצת שונה בכל פעם.';
+const EXERCISES={
+ ex1:{
+  minWords:5,focusAt:3,hintOrder:['R3','R2','R1','R4'],
+  criteria:[
+   {id:'R1',name:'הקשר',type:'anyOf',terms:['אנחנו','משפחה','ילדים','ילד','לשניים','זוג','אנשים','סועדים','אורחים','דקות','מהר','צמחוני','טבעוני','שעה','ארבעה','שלושה','חמישה'],patterns:['ל-?\\s?\\d+'],hint:'ה-AI לא יודע בשביל מי הארוחה. מה יעזור לו להתאים אותה אליכם? 🤔'},
+   {id:'R2',name:'משימה',type:'anyOf',terms:['תציע','הצע','תכננ','תכנן','=תנ','תני','מה להכינ','מתכונ','רעיונ','תמליצ','המלצ','תעזור','עזור'],hint:'מה בדיוק אתם רוצים שה-AI יעשה? נסו לכתוב את הבקשה כפעולה.'},
+   {id:'R3',name:'מצרכים',type:'countOf',min:3,groups:INGR,hint:'ה-AI לא יודע מה יש לכם במקרר. מה כדאי לספר לו?'},
+   {id:'R4',name:'פורמט',type:'anyOf',terms:['רשימה','שלבימ','שלב','טבלה','נקודות','בקצרה','קצר','זמנ הכנה'],hint:'איך הייתם רוצים שהתשובה תיראה? רשימה? שלבים? משהו קצר?'}
+  ],
+  praise:'מעולה! 🎉 הבקשה שלכם כוללת הקשר, משימה ברורה, את המצרכים ופורמט. בדיוק ככה מקבלים תשובה שימושית.',
+  output:'<p>הנה שתי אפשרויות לארוחת ערב לארבעה, בפחות מ-30 דקות:</p><p><b>1. שקשוקה עם גבינה צהובה</b><br>מצרכים: 6 ביצים, 3 עגבניות, פלפל, חצי בצל, גבינה צהובה.<br>שלבים: מטגנים בצל ופלפל, מוסיפים עגבניות מרוסקות, שוברים פנימה את הביצים, מפזרים גבינה ומכסים ל-5 דקות.</p><p><b>2. פשטידת ירקות בשמנת</b>…</p>',
+  note:EXAMPLE_NOTE,
+  example:'<span class="hl-ctx">אנחנו משפחה של ארבעה ויש לנו חצי שעה. במקרר יש ביצים, גבינה צהובה, עגבניות, פלפל, חצי בצל ושמנת.</span> <span class="hl-task">תציע 2 רעיונות לארוחת ערב,</span> <span class="hl-fmt">ולכל רעיון תן רשימת מצרכים ושלבים קצרים.</span>'
+ },
+ ex2:{
+  focusAt:3,hintOrder:['R2','R3','R1'],required:['R1','R2','R3'],always:['R4'],
+  criteria:[
+   {id:'R1',name:'בקשת שינוי',type:'anyOf',terms:['בלי','במקומ','תשנה','שנה','תעדכנ','עדכנ','תקצר','קצר','אחר','משהו אחר','אפשר','תתאימ','תמיר','גרסה'],hint:'מה אתם רוצים שה-AI ישנה בתשובה שלו?'},
+   {id:'R2',name:'אילוץ התנור',type:'anyOf',terms:['תנור','מחבת','כיריימ','על האש','גז'],hint:'יש משהו במטבח שלכם שה-AI לא יודע עליו…'},
+   {id:'R3',name:'אילוץ הזמן',type:'anyOf',terms:['רבע שעה','דקות','מהר','מהיר','קצר'],patterns:['(^|\\D)15(\\D|$)'],hint:'כמה זמן יש לכם? ה-AI הניח שיש לכם 45 דקות.'},
+   {id:'R4',name:'הודעה קצרה',type:'custom',fn:(raw,t)=>words(raw)<=40 && INGR.filter(g=>g.some(x=>has(t,x))).length<4,hint:'נסו לקצר: ה-AI זוכר את מה שכבר אמרתם בשיחה, אז מספיק לכתוב רק מה צריך לשנות.'}
+  ],
+  special:m=>(!m.R1&&(m.R2||m.R3))?'אתם בכיוון! עכשיו נסחו את זה כבקשה: מה ה-AI צריך לעשות אחרת?':null,
+  praise:'בדיוק! 👏 הודעה קצרה אחת, וה-AI מעדכן את התשובה. ככה עובדים בשיחה מתמשכת.',
+  output:'<p>בשמחה! הנה גרסה במחבת, בתוך 15 דקות:</p><p><b>פריטטה מהירה</b> – מטגנים בצל ופלפל 3 דקות, יוצקים ביצים טרופות עם שמנת, מפזרים גבינה ועגבניות, מכסים ומבשלים על אש נמוכה 8 דקות.</p>',
+  note:EXAMPLE_NOTE,
+  example:'<span class="hl-ctx">אין לי תנור, ויש לי רק רבע שעה.</span> <span class="hl-task">תשנה את המתכון לגרסה במחבת.</span>'
+ },
+ ex3:{
+  minWords:5,focusAt:3,hintOrder:['R2','R1','R3','R4'],
+  criteria:[
+   {id:'R1',name:'מי נוסע',type:'anyOf',terms:['משפחה','ילדים','ילד','נכדים','זוג','חברים','סבא','סבתא','גיל','בני','בנות','הורים','תינוק','אני ו'],hint:'טיול לזוג נראה שונה מטיול עם ילדים קטנים. מה ה-AI צריך לדעת על מי שנוסע?'},
+   {id:'R2',name:'אזור',type:'anyOf',terms:['צפונ','דרומ','מרכז','ירושלימ','חיפה','תל אביב','גליל','גולנ','נגב','כנרת','ים המלח','שרונ','שפלה','אילת','באזור','ליד','קרוב ל','שעת נסיעה','נסיעה','יוצאימ מ','גרימ ב'],hint:'מאיפה אתם יוצאים, ולאן בערך? בלי זה ה-AI עלול להציע מקום בקצה השני של הארץ.'},
+   {id:'R3',name:'אילוצים',type:'anyOf',terms:['תקציב','₪','שקל','שח','חינמ','עגלה','נגיש','הליכה','מסלול קל','חורפ','קיצ','גשמ','רכב','תחבורה ציבורית','כשר','שעות','מוגבלות','בלי לשלמ'],hint:'יש משהו שחשוב להתחשב בו? תקציב, מרחק הליכה, נגישות, מזג אוויר…'},
+   {id:'R4',name:'פורמט',type:'anyOf',terms:['לוח זמנימ','לפי שעות','טבלה','רשימה','שלבימ','מסלול','תוכנית','בנקודות'],hint:'איך יהיה לכם הכי נוח לקבל את התוכנית?'}
+  ],
+  praise:'תוכנית מושלמת! 🗺️ ה-AI יודע מי נוסע, לאן, מה חשוב לכם ואיך להציג את התוכנית.',
+  output:'<p><b>תוכנית ליום בגליל, לזוג עם שני ילדים (6 ו-9), עד 300 ₪:</b></p><p><b>09:00</b> יציאה · <b>10:30</b> מסלול מים קצר ומוצל (כ-2 ק״מ, מתאים לילדים) · <b>13:00</b> פיקניק ליד הנחל · <b>14:30</b> קטיף פירות בחווה משפחתית · <b>17:00</b> חזרה הביתה.</p>',
+  note:'לפני היציאה: בדקו באתר הרשמי של כל מקום את שעות הפתיחה, המחירים והאם צריך להזמין מראש. ה-AI לא תמיד מעודכן.',
+  example:'<span class="hl-ctx">אנחנו זוג עם שני ילדים בני 6 ו-9, יוצאים מחיפה, התקציב עד 300 ₪ ואנחנו לא רוצים הליכה ארוכה.</span> <span class="hl-task">תכנן לנו טיול של יום אחד בגליל,</span> <span class="hl-fmt">בלוח זמנים לפי שעות.</span>'
+ },
+ ex4:{
+  minWords:3,focusAt:3,hintOrder:['R2','R3','R4'],attach:true,
+  criteria:[
+   {id:'R1',name:'המסמך צורף',type:'custom',fn:(raw,t,s)=>!!(s.flags&&s.flags.attached)||words(raw)>60,hint:'ה-AI לא יכול לסכם מכתב שהוא לא ראה. 📎'},
+   {id:'R2',name:'בקשת סיכום',type:'anyOf',terms:['סכמ','תסכמ','סיכומ','תמצת','תמצית','עיקר','נקודות עיקריות','בקצרה','מה כתוב','מה המכתב'],hint:'מה אתם רוצים שה-AI יעשה עם המכתב?'},
+   {id:'R3',name:'מיקוד',type:'anyOf',terms:['מה אני צריכ','מה עלי','מה צריכ לעשות','תאריכ','מועד','מתי','פעולות','מה חשוב לי','מה חשוב','מה זה אומר עלי','מה לעשות'],hint:'מה הכי חשוב לכם לדעת מהמכתב? למשל: מה צריך לעשות ועד מתי.'},
+   {id:'R4',name:'פורמט',type:'anyOf',terms:['נקודות','שורות','רשימה','במשפט','קצר','בקצרה'],patterns:['(^|\\D)[2-5](\\D|$)'],hint:'באיזה אורך או מבנה תרצו את הסיכום?'}
+  ],
+  special:m=>!m.R1?'ה-AI לא יכול לסכם מכתב שהוא לא ראה. לחצו על "📎 צרף את המכתב".':null,
+  praise:'מעולה! 📄 צירפתם את המסמך, ביקשתם סיכום, הגדרתם מה חשוב לכם ובאיזו צורה.',
+  output:'<p><b>מה צריך לעשות:</b><br>• לפנות את הרכב מהצד הזוגי של רחוב הדקל עד ה-4 בחודש.<br>• אם יש צורך רפואי במים – להתקשר ל-106 עד ה-3 בחודש.</p><p><b>מה לצפות:</b><br>• הפסקת מים ב-8 וב-9 בחודש, 08:00–16:00.<br>• עבודות ברחובות הדקל, הזית והגפן, 5–19 בחודש.</p>',
+  note:'בדקו את התאריכים מול המכתב המקורי. בסיכום, פרט קטן שנשמט יכול להיות חשוב.',
+  example:'📎 [המכתב מצורף] <span class="hl-task">תסכם לי את המכתב,</span> <span class="hl-ctx">ותגיד מה אני צריך לעשות ועד מתי,</span> <span class="hl-fmt">ב-3 נקודות קצרות.</span>'
+ },
+ ex5:{
+  prefill:'שלום, קוראים לי מרים לוי, ת״ז 000000018, ואני גרה ברחוב הרימון 12 בחולון. חברת הסלולר חייבה אותי פעמיים ב-89 ₪ על אותו חודש, בכרטיס שמספרו 1111-2222-3333-4444. תכתוב לי מכתב תלונה קצר ומנומס לשירות הלקוחות.',
+  hintOrder:['R1','R2','R3','R4','R5'],
+  criteria:[
+   {id:'R1',name:'בלי ת״ז',type:'custom',fn:(raw)=>!/(^|\D)\d{8,9}(\D|$)/.test(raw),hint:'🔴 נשאר בבקשה מספר שמזהה את מרים באופן אישי. ה-AI לא צריך אותו.'},
+   {id:'R2',name:'בלי מספר כרטיס',type:'custom',fn:(raw)=>!/\d{12,}/.test(raw.replace(/[\s-]/g,'')),hint:'🔴 יש כאן מספר שאסור לשתף אף פעם. מצאתם אותו?'},
+   {id:'R3',name:'בלי שם מלא',type:'noneOf',terms:['מרימ לוי'],hint:'ה-AI יכול לכתוב מכתב מעולה גם בלי לדעת את השם המלא. מה אפשר לכתוב במקומו?'},
+   {id:'R4',name:'בלי כתובת',type:'custom',fn:(raw,t)=>!(has(t,'הרימונ')&&/(^|\D)12(\D|$)/.test(t)),hint:'הכתובת לא נחוצה לכתיבת המכתב. את הפרטים האלה מרים תוסיף בעצמה בסוף.'},
+   {id:'R5',name:'המשימה נשמרה',type:'allGroups',groups:[['מכתב','תלונה','פניה','פנייה'],['89','פעמיימ','כפול']],hint:'שימו לב: מחקתם גם מידע שה-AI צריך. בלי הסכום והבעיה עצמה, הוא לא ידע מה לכתוב.'}
+  ],
+  special:(m,b)=>{
+   const r=[];if(!m.R1)r.push(['red',b.R1.hint]);if(!m.R2)r.push(['red',b.R2.hint]);if(r.length)return {boxes:r};
+   if(!m.R3||!m.R4){const x=[['good','הפרטים הכי רגישים כבר הוסרו. 👍 עוד צעד קטן:']];if(!m.R3)x.push(['hint',b.R3.hint]);if(!m.R4)x.push(['hint',b.R4.hint]);if(!m.R5)x.push(['hint',b.R5.hint]);return {boxes:x};}
+   return {boxes:[['hint',b.R5.hint]]};},
+  praise:'מצוין! 🛡️ הסרתם את כל הפרטים המזהים, והשארתם בדיוק את מה שה-AI צריך.',
+  output:'<p>לכבוד שירות הלקוחות,</p><p>בחשבון החודשי שלי הופיע חיוב כפול של 89 ₪ עבור אותו חודש. אבקש לבטל את אחד החיובים ולהחזיר לי את הסכום.</p><p>שם: [שם מלא] · מספר לקוח: [מספר]<br>בתודה מראש.</p>',
+  note:'שימו לב לסוגריים המרובעים: את הפרטים האישיים מוסיפים בעצמכם, לפני ששולחים את המכתב לחברה.',
+  example:'<span class="hl-ctx">חברת הסלולר חייבה אותי פעמיים ב-89 ₪ על אותו חודש.</span> <span class="hl-task">תכתוב לי מכתב תלונה קצר ומנומס לשירות הלקוחות,</span> <span class="hl-fmt">ותשאיר [סוגריים] במקום הפרטים האישיים.</span>'
+ }
+};
+// ENGINE END
+</script>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+const Q={
+ 1:{text:'רותי צריכה לשלוח חבילה מחר בבוקר ורוצה לדעת עד איזו שעה פתוח סניף הדואר הקרוב לביתה. מה הדרך הנכונה לבדוק?',opts:[
+  ['לשאול צ׳אט AI, הוא יודע הכול',0,'לא בדיוק. צ׳אט AI עלול לתת שעות ישנות או שגויות, כי הוא לא תמיד מחובר למידע עדכני. לשעות פתיחה עדיף מקור רשמי.'],
+  ['לחפש בגוגל או באתר הדואר ולבדוק את שעות הסניף',1,'נכון! שעות פתיחה הן עובדה שמשתנה. כדאי לבדוק אותן במקור הרשמי והעדכני.'],
+  ['להשתמש בכלי ליצירת תמונות',0,'לא. כלי ליצירת תמונות יוצר איורים, הוא לא מוצא מידע.'],
+  ['אין הבדל, כל הכלים נותנים אותה תשובה',0,'לא. לכל כלי יש תפקיד. כאן נדרשת עובדה מדויקת ועדכנית, וזה התפקיד של חיפוש במקור רשמי.']]},
+ 2:{text:'יוסי רוצה לכתוב לאחיו ברכה מצחיקה ליום הולדת 40, אבל לא יודע איך להתחיל. מה יעזור לו הכי הרבה?',opts:[
+  ['לבקש מצ׳אט AI כמה הצעות לברכה, ולבחור ולהתאים את מה שמתאים',1,'מצוין! ניסוח ורעיונות הם בדיוק המקום שבו AI עוזר. כדאי להוסיף לבקשה פרטים על האח, ואז לערוך את הברכה בסגנון שלכם.'],
+  ['לחפש בגוגל ״ברכה ליום הולדת 40״ ולהעתיק את הראשונה',0,'אפשרי, אבל הברכה תהיה כללית ולא אישית. צ׳אט AI יכול להתאים ברכה לאח של יוסי, אם יספר לו עליו.'],
+  ['לא להשתמש בטכנולוגיה, כי ברכה חייבת להיות מקורית לגמרי',0,'אין חובה לוותר. AI יכול לתת נקודת פתיחה, ויוסי יוסיף את הנגיעה האישית. הברכה עדיין תהיה שלו.'],
+  ['לבקש מה-AI ולשלוח את הברכה כמו שהיא, בלי לקרוא',0,'לא מומלץ. תמיד קוראים לפני ששולחים: הברכה עלולה לכלול פרט לא נכון או טון שלא מתאים לכם.']]},
+ 3:{text:'השכנה של אורית סיפרה לה ש״ה-AI אמר״ שיש חוק חדש שנותן 50% הנחה בארנונה לכל מי שמעל גיל 60. אורית בת 63. מה כדאי לה לעשות?',opts:[
+  ['להגיש מיד בקשה להנחה לפי מה שה-AI אמר',0,'לא כדאי. חוקים והטבות הם בדיוק סוג הפרטים שבו AI עלול להמציא. לפני שמגישים, בודקים במקור רשמי.'],
+  ['לבדוק באתר הרשות המקומית או להתקשר למחלקת הארנונה',1,'נכון! עירייה או משרד ממשלתי הם המקור המוסמך להטבות. אם ההנחה קיימת, שם גם יסבירו איך מגישים.'],
+  ['לשאול את ה-AI שוב, ואם יענה אותו דבר – זה נכון',0,'לא. המודל יכול לחזור על אותה טעות בביטחון. תשובה חוזרת אינה אימות; אימות הוא בדיקה במקור אחר.'],
+  ['להתעלם, כי AI תמיד טועה',0,'גם לא. AI צודק הרבה פעמים, ולפעמים הוא גם מכוון לדבר נכון. הדרך הנכונה היא לא לפסול ולא לסמוך עיוור, אלא לבדוק.']]},
+ 4:{text:'דני עובד במשרד וביקש מצ׳אט AI סיכום על הרגלי שינה בריאים, ״עם 3 מקורות״. התשובה כוללת שמות של מחקרים וקישורים שנראים אמינים. מה הצעד הבא?',opts:[
+  ['לפתוח כל קישור ולוודא שהמקור קיים ושהוא באמת אומר את מה שנכתב',1,'מצוין! AI עלול להמציא מקורות שנשמעים אמיתיים לגמרי. רק בדיקה ישירה מבטיחה שהמקור קיים ושכתוב בו מה שנטען.'],
+  ['לשלוח את הסיכום לצוות, כי יש בו מקורות',0,'זה בדיוק המלכודת: מקורות מומצאים נראים בדיוק כמו אמיתיים. שליחה בלי בדיקה עלולה להביך את דני.'],
+  ['למחוק את המקורות ולהשאיר רק את הטקסט',0,'זה לא פותר את הבעיה. אם המקורות מומצאים, ייתכן שגם חלק מהטקסט לא מדויק. עדיף לבדוק.'],
+  ['לבקש מה-AI לאשר שהמקורות אמיתיים',0,'ה-AI עלול ״לאשר״ גם מקור שהוא עצמו המציא. האישור צריך לבוא ממקור חיצוני.']]},
+ 5:{text:'שרה רוצה לבקש מ-AI עזרה בכתיבת הודעה לגננת של הבת שלה, כדי להסביר שהילדה תיעדר שבוע בגלל נסיעה משפחתית. איזו בקשה תביא את התוצאה הכי טובה?',opts:[
+  ['״הודעה לגננת״',0,'קצר מדי. ה-AI לא יודע מה ההודעה צריכה לומר, ולכן ינחש.'],
+  ['״תכתוב משהו נחמד לגננת על זה שהבת שלי לא תבוא״',0,'יש כאן משימה, אבל חסר הקשר (כמה זמן? למה?) וחסר פורמט (וואטסאפ? מכתב?).'],
+  ['״הבת שלי בת 5 והיא תיעדר מהגן בשבוע הבא בגלל נסיעה משפחתית. תכתוב הודעת וואטסאפ קצרה ומנומסת לגננת, עד 3 שורות.״',1,'מצוין! יש הקשר (מי, מה, מתי), משימה ברורה ופורמט מוגדר.'],
+  ['״אתה מומחה לתקשורת. תכתוב את ההודעה הכי טובה בעולם״',0,'הגדרת תפקיד יכולה לעזור לפעמים, אבל כאן חסר המידע הכי חשוב: מה בכלל צריך להגיד.']]},
+ 6:{text:'משה ביקש מ-AI לנסח ברכה לחבר שפורש לגמלאות. הברכה שקיבל רשמית מדי ומרגישה כמו מכתב מהבנק. מה הצעד הכי יעיל?',opts:[
+  ['לסגור את הצ׳אט ולכתוב לבד',0,'אפשר, אבל חבל לוותר. הודעה קצרה אחת יכולה לשנות את הטון.'],
+  ['להמשיך באותה שיחה: ״תכתוב שוב, בטון חם ואישי, עם קצת הומור. אנחנו חברים כבר 30 שנה.״',1,'נכון! הודעת המשך עם כיוון ברור והקשר נוסף היא הדרך הכי מהירה לדייק.'],
+  ['לפתוח שיחה חדשה ולכתוב בדיוק את אותה בקשה',0,'סביר שתתקבל תשובה דומה. בלי לשנות משהו בבקשה, קשה לצפות לתוצאה אחרת.'],
+  ['לשלוח את הברכה כמו שהיא, כי ה-AI יודע לכתוב',0,'הברכה היא של משה. אם היא לא מרגישה שלו, כדאי לדייק אותה לפני ששולחים.']]},
+ 7:{text:'רינה מארגנת מסיבת יום הולדת 70 לאמא שלה. היא צריכה נוסח מרגש להזמנה וגם איור יפה שילווה אותה. מה הדרך המתאימה?',opts:[
+  ['כלי לסיכום מסמכים',0,'לא. אין כאן מסמך קיים לקרוא. רינה צריכה ליצור משהו חדש.'],
+  ['רק צ׳אט טקסט',0,'הצ׳אט מצוין לנוסח, אבל האיור הוא משהו שרואים. לשם כך יש כלי אחר.'],
+  ['צ׳אט טקסט לניסוח ההזמנה, וכלי ליצירת תמונות לאיור',1,'נכון! לפעמים משימה אחת צריכה שני כלים. כל כלי עושה את מה שהוא טוב בו.'],
+  ['רק כלי ליצירת תמונות, ולבקש שיכתוב את כל הנוסח בתוך התמונה',0,'מסוכן. טקסט בתוך תמונה שנוצרה עלול לצאת עם שגיאות. עדיף להוסיף את הנוסח בנפרד.']]},
+ 8:{text:'אבי קנה מזגן חדש וקיבל חוברת הוראות של 40 עמודים בקובץ PDF. הוא רוצה רק לדעת איך מפעילים ״מצב לילה״. מה הכי יעיל?',opts:[
+  ['לקרוא את כל 40 העמודים',0,'אפשרי, אבל לוקח הרבה זמן. יש דרך מהירה יותר.'],
+  ['לצרף את החוברת לכלי AI, לשאול איך מפעילים מצב לילה, ולבדוק בעמוד שאליו הוא מפנה',1,'מצוין! שאלה ממוקדת על מסמך היא שימוש מעולה ב-AI. בדיקה בעמוד המקורי מוודאת שהתשובה נכונה.'],
+  ['לשאול צ׳אט AI בלי לצרף את החוברת',0,'ה-AI לא יודע איזה מזגן יש לאבי, ועלול לתאר כפתורים שלא קיימים בדגם שלו.'],
+  ['לבקש מכלי תמונות לצייר את השלט',0,'כלי תמונות ממציא תמונה חדשה. הוא לא יודע איך נראה השלט האמיתי של אבי.']]},
+ 9:{text:'דליה שאלה צ׳אט AI אם אפשר לקחת משכך כאבים יחד עם תרופה קבועה שהיא נוטלת. ה-AI ענה: ״כן, זה בטוח לחלוטין.״ מה כדאי לה לעשות?',opts:[
+  ['לקחת את שתי התרופות, כי ה-AI נשמע בטוח',0,'לא מומלץ. ביטחון בניסוח אינו הוכחה לנכונות. שילוב תרופות תלוי בהרבה פרטים אישיים.'],
+  ['לשאול רוקח או רופא, או לקרוא את העלון שבתוך אריזת התרופה',1,'נכון! זו שאלה ״צהובה״ ברמזור: אפשר לשאול AI כדי להבין, אבל את ההחלטה מאמתים עם איש מקצוע או מקור רשמי.'],
+  ['לשאול צ׳אט AI אחר, ואם גם הוא מסכים – לקחת',0,'שני כלי AI שמסכימים ביניהם הם עדיין לא איש מקצוע. בנושאי בריאות, האימות צריך להיעשות מול מקור מוסמך.'],
+  ['לא לשאול AI אף פעם שום דבר על בריאות',0,'לא חייבים לוותר. AI יכול לעזור להבין מושגים ולהכין שאלות לרופא. החשוב הוא לא להחליט על סמך התשובה לבד.']]},
+ 10:{text:'עמית מצא בדף החשבון חיוב שלא מוכר לו, ורוצה עזרה מ-AI בניסוח פנייה לבנק. מה נכון לכתוב בבקשה?',opts:[
+  ['להדביק את כל דף החשבון, כולל מספר החשבון, כדי שה-AI יבין הכול',0,'לא. מספר חשבון הוא פרט ״אדום״. ה-AI לא צריך את כל הדף כדי לנסח פנייה.'],
+  ['לתאר את הבעיה במילים (חיוב לא מוכר, סכום, תאריך), ולהוסיף את פרטי החשבון לבד בסוף',1,'מצוין! ה-AI מקבל בדיוק מה שצריך כדי לעזור, והפרטים הרגישים נשארים אצלכם.'],
+  ['לא להשתמש ב-AI בכלל לנושאי כסף',0,'אין חובה לוותר. ניסוח פנייה הוא שימוש טוב ב-AI, כל עוד לא משתפים פרטים מזהים.'],
+  ['לתת את מספר החשבון, אבל בלי השם',0,'גם זה לא מומלץ. מספר חשבון הוא מידע רגיש גם בלי שם לידו.']]},
+ 11:{final:true,text:'רחל ביקשה מ-AI רעיונות למקצוע עבור הבת שלה, שאוהבת מתמטיקה ומחשבים. כל ההצעות שקיבלה היו מקצועות שאינם קשורים למחשבים. כששאלה את אותה שאלה על הבן שלה, קיבלה בעיקר מקצועות הנדסה ותכנות. מה כנראה קרה כאן?',opts:[
+  ['ה-AI יודע מה מתאים לכל ילד',0,'לא. ה-AI לא מכיר את הילדים. הוא קיבל אותם נתונים, וההבדל בין התשובות נובע רק מהמגדר.'],
+  ['זו הטיה: ה-AI חזר על סטריאוטיפ מהטקסטים שמהם למד. כדאי לבקש ממנו להתבסס רק על תחומי העניין של הילדה',1,'נכון! זיהוי ההטיה הוא הצעד הראשון. בקשה מדויקת יותר ושיקול דעת שלכם הם הצעד השני.'],
+  ['זו סתם קובנה, אין משמעות להבדל',0,'ההבדל קבוע וחוזר, ולכן כנראה שזו לא קובנה. זו הטיה שכדאי לשים אליה לב.'],
+  ['הכלי שבור וצריך להפסיק להשתמש בו',0,'לא בהכרח. הטיות קיימות בכלים רבים. מה שחשוב הוא לזהות אותן ולא לקבל את התשובה בעיניים עצומות.']]},
+ 12:{final:true,text:'רון רוצה למכור את הרכב שלו ומבקש מ-AI לנסח מודעת מכירה. מה הדרך הנכונה ביותר?',opts:[
+  ['לכתוב ״מודעה לרכב״, ולפרסם את מה שיצא',0,'חסרים הקשר ופורמט, וגם בדיקה לפני פרסום. המודעה תהיה כללית, ואולי גם לא מדויקת.'],
+  ['לתת את כל פרטי הרכב, וגם לבקש מה-AI לקבוע את המחיר ולסמוך עליו',0,'הניסוח טוב, אבל מחיר הוא מידע עדכני שכדאי לבדוק מול מחירון רכב או מודעות דומות.'],
+  ['לתאר את הרכב (דגם, שנה, קילומטראז׳, מצב), לבקש מודעה קצרה לאתר יד שנייה, לבדוק את המחיר בנפרד, ולקרוא את המודעה לפני שמפרסמים',1,'מצוין! יש כאן הכול: הקשר, משימה ופורמט, בדיקת מידע עדכני ואחריות על התוצר הסופי.'],
+  ['להעלות צילום של רישיון הרכב כדי שה-AI יקבל את כל הפרטים',0,'לא צריך. ברישיון יש פרטים אישיים, כמו שם בעלים ות״ז. מספיק לכתוב את פרטי הרכב במילים.']]},
+ 13:{final:true,text:'איזה משפט מתאר הכי טוב את המקום של AI בחיי היום-יום?',opts:[
+  ['מומחה שיודע הכול ואפשר לסמוך עליו בעיניים עצומות',0,'לא. ראינו ש-AI עלול להמציא עובדות ולהיות מוטה. הוא לא יודע הכול.'],
+  ['טכנולוגיה מסוכנת שעדיף להתרחק ממנה',0,'לא בהכרח. עם שלושת ההרגלים שלמדנו (בודקים, שומרים, שואלים), אפשר להשתמש בו בבטחה.'],
+  ['עוזר שחוסך זמן ומציע רעיונות, כשהאחריות לבדוק ולהחליט נשארת שלנו',1,'בדיוק! זה המסר המרכזי של הקורס: AI מציע, אתם מחליטים.'],
+  ['תחליף לרופאים, עורכי דין ויועצים',0,'לא. AI יכול לעזור להבין ולהתכונן, אבל החלטות משמעותיות מקבלים יחד עם אנשי מקצוע.']]}
+};
+
+const T=(k,h,body,cls='')=>`<div class="scr ${cls}"><div class="kicker">${k}</div><h2>${h}</h2>${body}</div>`;
+const SUM=items=>`<ul class="sum">${items.map((x,i)=>`<li style="animation-delay:${.1+i*.4}s">${x}</li>`).join('')}</ul>`;
+const VID=(n,title,lines)=>`<video class="vid" controls playsinline preload="metadata" poster="videos/v${n}.jpg" src="videos/v${n}.mp4" aria-label="${title}"></video>
+ <details class="tr"><summary>מה רואים בסרטון (טקסט)</summary><div class="sc">${lines.map(l=>`<div>${l}</div>`).join('')}</div></details>`;
+const HS=(n,style)=>`<button class="hs" data-h="${n}" style="${style}" aria-label="נקודה ${n}">${n}</button>`;
+const HSINFO='<div class="card hsinfo" id="hsinfo"><span class="muted">לחצו על נקודה כדי לקרוא עליה.</span></div>';
+const SIM=(id,k,h,intro,task,label,extra='')=>T(k,h,`${intro?`<p>${intro}</p>`:''}<div class="task">${task}</div>${extra}<label for="simIn" class="muted">${label}</label><textarea id="simIn" placeholder="כתבו כאן…"></textarea>
+ <div class="row"><button class="btn" id="simGo">בדיקה</button>${EXERCISES[id].attach?'<button class="attach" id="attachBtn" aria-pressed="false">📎 צרף את המכתב</button>':''}${EXERCISES[id].prefill?'<button class="btn ghost" id="simReset">איפוס הטקסט</button>':''}<button class="btn ghost" id="simEx" hidden>הראו לי דוגמה</button></div><div class="sfb" id="sfb"></div>`,'sim');
+
+const MODULES=[
+{n:1,title:'״זה לא גוגל״: מה זה בכלל בינה מלאכותית?',min:7,screens:[
+ {r:()=>T('מסך 1.1','ברוכים הבאים!',`<p>בקורס הקצר הזה נכיר את הבינה המלאכותית מההתחלה – בלי מושגים מסובכים ובלי ידע קודם.</p><p>בסופו תדעו מה זה AI, איך מדברים איתו כדי לקבל תשובות טובות, ואיך משתמשים בו בבטחה.</p><p>אפשר לעצור ולחזור בכל רגע. מוכנים?</p>`)},
+ {r:()=>T('מסך 1.2','AI כבר בחיים שלכם',`<p>אולי לא שמתם לב, אבל אתם כבר משתמשים בבינה מלאכותית. לחצו על כל כרטיס:</p>
+  <div class="flips">${[['⌨','המקלדת בטלפון','מציעה את המילה הבאה'],['🧭','אפליקציית ניווט','מחשבת את הדרך המהירה'],['📺','הטלוויזיה','ממליצה על סדרה']].map(c=>`<button class="flip"><span class="front"><span class="ic" aria-hidden="true">${c[0]}</span><b>${c[1]}</b></span><span class="back">גם זה AI!<br><small class="muted">${c[2]}</small></span></button>`).join('')}</div>
+  <p>בקורס נתמקד בסוג חדש יחסית: בינה מלאכותית שאפשר לשוחח איתה בשפה רגילה, והיא כותבת, מסבירה ומציעה רעיונות.</p>`),
+  init:el=>el.querySelectorAll('.flip').forEach(b=>b.onclick=()=>b.classList.toggle('on'))},
+ {r:()=>T('מסך 1.3','אותה שאלה, שתי תשובות',`<p>צפו בסרטון: מה קורה כששואלים את אותה שאלה פעם בחיפוש ופעם בצ׳אט AI?</p>${VID(1,'סרטון 1: אותה שאלה, שתי תשובות',['השעה שש בערב, במקרר יש עוף, תפוחי אדמה ובצל. מה לבשל?','בחיפוש: מקלידים את השאלה ומקבלים רשימת קישורים. את התשובה עוד צריך למצוא בתוכם.','בצ׳אט AI: אותה שאלה, ומתקבלת תשובה מוכנה – מתכון – ואפשר להמשיך לשאול.','חיפוש ״מוצא״, AI ״כותב״. נוח מאוד – אבל גם AI יכול לטעות.','בינה מלאכותית: כלי עזר, לא תחליף לשיקול דעת.'])}`)},
+ {hs:{1:['רשימת הקישורים','כאן מקבלים רשימת אתרים. את התשובה עצמה צריך לחפש בתוכם.'],2:['שורת המקור','בחיפוש רואים מאיפה המידע מגיע. זה עוזר להחליט אם לסמוך עליו.'],3:['גוף התשובה בצ׳אט','כאן ה-AI כותב תשובה מוכנה, במילים שלו, במיוחד בשבילכם.'],4:['תיבת ההקלדה','כאן כותבים בשפה רגילה, כמו בהודעה לחבר. אפשר גם להמשיך לשאול.']},
+  r:()=>T('מסך 1.4','חיפוש מול שיחה',`<p><b>גוגל</b> הוא כמו ספרן: אתם שואלים, והוא מצביע על המדפים שבהם כנראה תמצאו תשובה. <b>צ׳אט AI</b> הוא כמו חבר שקרא המון ספרים: הוא מנסח לכם תשובה במילים שלו. זה נוח מאוד – אבל גם חבר כזה יכול לטעות.</p><p class="muted">לחצו על הנקודות המהבהבות:</p>
+  <div class="pair"><div><div class="ttl">חיפוש</div><div class="mock"><div class="hd">חיפוש</div><div class="main"><div class="inp" style="margin:0"><span>מה לבשל עם עוף ותפוחי אדמה</span></div>
+   <div class="lnk">${HS(2,'top:-6px;inset-inline-start:8px')}<small style="padding-inline-start:34px">מתכונים-לכל-המשפחה</small><b>10 מתכונים עם עוף ותפוחי אדמה</b><i></i></div>
+   <div class="lnk">${HS(1,'top:8px;inset-inline-start:-12px')}<small>אתר-בישול</small><b>עוף בתנור – המדריך המלא</b><i></i></div>
+   <div class="lnk"><small>פורום-אוכל</small><b>מה אתם מבשלים הערב?</b><i></i></div></div></div></div>
+  <div><div class="ttl">צ׳אט AI</div><div class="mock"><div class="hd">✦ עוזר AI</div><div class="main"><div class="q">מה לבשל עם עוף ותפוחי אדמה?</div>
+   <div class="a">${HS(3,'top:-12px;inset-inline-start:-10px')}עוף בתנור עם תפוחי אדמה: מתבלים, מסדרים בתבנית ואופים כשעה ב-200 מעלות. רוצים גרסה בלי תנור?</div>
+   <div class="inp">${HS(4,'top:-14px;inset-inline-start:30%')}<span>כתבו הודעה…</span><div class="send">↑</div></div></div></div></div></div>${HSINFO}`)},
+ {r:()=>T('מסך 1.5','מתי מה?',`<div class="cols"><div class="card"><h3>🔍 חיפוש</h3><p class="muted" style="font-size:15px">כשצריך עובדה עדכנית ומדויקת:</p><ul><li>שעות פתיחה</li><li>מחיר</li><li>כתובת</li></ul></div>
+  <div class="card"><h3>💬 צ׳אט AI</h3><p class="muted" style="font-size:15px">כשצריך לנסח, להסביר, לסכם או לחשוב יחד:</p><ul><li>מכתב או הודעה</li><li>רעיון למתנה</li><li>הסבר פשוט למשהו מסובך</li></ul></div></div><p>הרבה פעמים משלבים בין השניים.</p>`)},
+ {q:1},{q:2},
+ {r:()=>T('מסך 1.8','מה לקחנו מכאן',SUM(['AI כבר נמצא בהרבה כלים שאתם מכירים.','חיפוש מצביע על מקורות; צ׳אט AI מנסח תשובה.','לעובדות עדכניות – חיפוש. לניסוח ולרעיונות – AI.']))}
+]},
+{n:2,title:'מאחורי הקלעים: איך המודל ״חושב״, ולמה הוא לפעמים ממציא',min:8,screens:[
+ {r:()=>T('מסך 2.1','מכירים את זה?',`<p>כשאתם כותבים הודעה בטלפון, המקלדת מציעה את המילה הבאה. היא לא ״מבינה״ אתכם, אלא פשוט ראתה המון הודעות ויודעת מה בדרך כלל בא אחרי מה.</p>
+  <div class="scene"><div class="bub me">נתראה ▏</div><div style="display:flex;gap:8px;flex-wrap:wrap">${['מחר','בקרוב','בערב'].map(w=>`<span class="tag ok-t" style="font-size:15px;padding:6px 14px">${w}</span>`).join('')}</div></div>
+  <p>צ׳אט AI עובד על עיקרון דומה, רק בגדול הרבה יותר: הוא למד ממיליארדי משפטים, ולכן הוא יודע לכתוב פסקאות שלמות.</p>`)},
+ {r:()=>T('מסך 2.2','נסו בעצמכם!',`<p>איזו מילה הכי סבירה שתבוא בסוף המשפט?</p><p class="q-text">״בבוקר אני אוהב לשתות כוס ___״</p>
+  <div class="choices">${['קפה','תה','מים','מיץ'].map(w=>`<button class="choice">${w}</button>`).join('')}</div><div id="probOut"></div>`),
+  init:el=>{const P=[['קפה',60],['תה',25],['מים',10],['מיץ',5]];el.querySelectorAll('.choice').forEach(b=>b.onclick=()=>{el.querySelectorAll('.choice').forEach(x=>x.classList.toggle('pick',x===b));
+   el.querySelector('#probOut').innerHTML=`<div class="card"><b>כך היה בוחר מודל שפה:</b><div class="prob">${P.map((p,i)=>`<div class="${i?'':'top1'}"><span>${p[0]}</span><i data-w="${p[1]}"></i><span>${p[1]}%</span></div>`).join('')}</div><p style="margin:12px 0 0">בדיוק כך עובד המודל: הוא בוחר את ההמשך הסביר ביותר, שוב ושוב, מילה אחרי מילה.</p></div>`;
+   requestAnimationFrame(()=>requestAnimationFrame(()=>el.querySelectorAll('.prob i').forEach(i=>i.style.width=i.dataset.w+'%')));});}},
+ {r:()=>T('מסך 2.3','מילה אחרי מילה',`<p>צפו בסרטון: איך נבנית תשובה של AI, ומה קורה כשהוא לא יודע.</p>${VID(2,'סרטון 2: מילה אחרי מילה',['שאלה: ״איך שומרים על עציץ בחורף?״','התשובה נבנית מילה אחר מילה. בכל שלב מופיעות כמה מילים אפשריות עם סיכוי לכל אחת, והמודל בוחר את הסבירה ביותר.','התשובה המלאה: ״משקים פחות מים, ומעבירים למקום מואר.״ ככה נבנית תשובה.','שאלה חדשה: ״מי כתב את הספר ׳הגינה של סבתא רחל׳?״ המודל לא יודע – אבל ממשיך לבחור מילים סבירות, וממציא סופרת ושנה. חותמת: מומצא.','נשמע נכון ≠ נכון. פרטים חשובים – בודקים במקור נוסף.'])}`)},
+ {r:()=>T('מסך 2.4','מה זה ״הזיה״?',`<p>המודל בוחר מילים שנשמעות נכון, אבל הוא לא בודק אם הן נכונות. לפעמים התוצאה היא עובדה מומצאת, שנכתבת בביטחון מלא. לזה קוראים <b>״הזיה״</b>.</p>
+  <div class="card" style="display:flex;gap:16px;align-items:center;margin:14px 0"><span style="font-size:44px" aria-hidden="true">📝</span><div>דמיינו תלמיד שלא למד למבחן, אבל כותב תשובה ארוכה ומשכנעת. נשמע טוב? כן. נכון? לא בטוח.</div></div>`)},
+ {r:()=>T('מסך 2.5','מתי להיזהר במיוחד?',`<p>הזיות נפוצות יותר כשמבקשים פרטים מדויקים:</p>
+  <div class="icons">${[['#','מספרים'],['📅','תאריכים'],['👤','שמות'],['❝','ציטוטים'],['⚖','חוקים ותקנות'],['🔗','מקורות וקישורים']].map(i=>`<div><span aria-hidden="true">${i[0]}</span>${i[1]}</div>`).join('')}</div>
+  <p>גם שאלות על אירועים חדשים או על אנשים לא מוכרים הן מקום לזהירות. <b>כלל אצבע:</b> ככל שהפרט חשוב יותר לכם, בדקו אותו במקור נוסף.</p>`)},
+ {q:3},{q:4},
+ {r:()=>T('מסך 2.8','מה לקחנו מכאן',SUM(['AI כותב את ההמשך הסביר ביותר, מילה אחרי מילה.','״נשמע נכון״ זה לא תמיד ״נכון״.','פרטים חשובים בודקים במקור נוסף.']))}
+]},
+{n:3,title:'לדבר עם AI: נוסחת הבקשה הטובה',min:10,screens:[
+ {r:()=>T('מסך 3.1','למה הניסוח חשוב?',`<p>תחשבו על נהג מונית. אם תגידו לו רק ״סע״, הוא לא ידע לאן. אם תגידו ״לתחנה המרכזית, בדרך הכי מהירה, אני ממהר״, תגיעו בדיוק לאן שרציתם.</p>
+  <div class="scene"><div class="bub me">״סע.״ <span class="tag bad-t">לאן?</span></div><div class="bub me">״לתחנה המרכזית, בדרך הכי מהירה, אני ממהר.״ <span class="tag ok-t">ברור!</span></div></div>
+  <p>עם AI זה אותו דבר: ככל שהבקשה ברורה יותר, התשובה מדויקת יותר. בקשה כזו נקראת <b>״פרומפט״</b>.</p>`)},
+ {r:()=>T('מסך 3.2','לפני ואחרי',`<p>צפו בסרטון: אותה בקשה, לפני ואחרי.</p>${VID(3,'סרטון 3: לפני ואחרי',['אבי כותב: ״רעיונות ליום נישואים״, ומקבל רשימה כללית מדי: ארוחה במסעדה, פרחים, טיסה לפריז.','הפעם הוא מוסיף פרטים: הקשר (נשואים 25 שנה, אשתו אוהבת טבע ושקט, תקציב עד 500 ₪), משימה (3 רעיונות לבילוי) ופורמט (טבלה עם עלות משוערת).','והפעם – טבלה עם שלושה רעיונות שמתאימים בדיוק.','הקשר + משימה + פורמט. זה כל הסוד.'])}`)},
+ {r:()=>T('מסך 3.3','הנוסחה: שלושה חלקים',`<p>בקשה טובה בנויה משלושה חלקים. לחצו על כל חלק כדי לראות דוגמה.</p>
+  <div class="blocks"><button class="blk c-ctx" aria-expanded="false"><b>הקשר</b> – מי אתם ומה המצב<div class="ex">״אני אמא לשני ילדים קטנים, ויש לי חצי שעה לבשל.״</div></button>
+   <button class="blk c-task" aria-expanded="false"><b>משימה</b> – מה בדיוק אתם רוצים<div class="ex">״תציע 3 רעיונות לארוחת ערב.״</div></button>
+   <button class="blk c-fmt" aria-expanded="false"><b>פורמט</b> – איך התשובה תיראה<div class="ex">״ברשימה קצרה, עם זמן הכנה לכל רעיון.״</div></button></div>
+  <p class="muted">לא חייבים לשמור על הסדר הזה, רק לזכור את שלושתם.</p>`),
+  init:el=>el.querySelectorAll('.blk').forEach(b=>b.onclick=()=>b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true'))},
+ {r:()=>T('מסך 3.4','אותה בקשה, פעמיים',`<div class="ba"><div class="card"><h3>לפני</h3><p>״תכתוב מכתב לבעל הבית.״</p></div>
+  <div class="card after"><h3>אחרי</h3><p><span class="hl-ctx">אני שוכר דירה כבר שנתיים, והדוד שבור כבר שבוע.</span> <span class="hl-task">תכתוב לבעל הבית הודעה מנומסת אבל ברורה שמבקשת תיקון עד סוף השבוע.</span> <span class="hl-fmt">עד 5 שורות, בשביל וואטסאפ.</span></p>
+  <div class="legend"><span class="l1">הקשר</span><span class="l2">משימה</span><span class="l3">פורמט</span></div></div></div><p>שימו לב לצבעים: כל חלק בנוסחה מסומן.</p>`)},
+ {hs:{1:['תיבת ההקלדה','כאן כותבים את הבקשה. אפשר לכתוב כמה שורות, ממש כמו בהודעה ארוכה.'],2:['כפתור השליחה','שולחים. אפשר גם ללחוץ Enter.'],3:['״צור תשובה מחדש״','לא אהבתם את התשובה? הכפתור הזה מבקש ניסוח אחר לאותה שאלה.'],4:['היסטוריית השיחות','כאן נשמרות שיחות קודמות. אפשר לחזור אליהן ולהמשיך.'],5:['״שיחה חדשה״','לנושא חדש פותחים שיחה חדשה, כדי שה-AI לא יתבלבל עם מה שנאמר קודם.']},
+  r:()=>T('מסך 3.5','הכירו את הממשק',`<p>כך נראה מסך צ׳אט טיפוסי. לחצו על הנקודות המהבהבות כדי להכיר כל חלק.</p>
+  <div class="mock chat"><div class="side"><div class="logo">✦ עוזר AI</div><div class="newc">+ שיחה חדשה${HS(5,'top:-12px;inset-inline-end:-10px')}</div>
+   <div class="hist">${HS(4,'top:-8px;inset-inline-end:-10px')}<div>מתכון לארוחת ערב</div><div>ברכה ליום הולדת</div><div>טיול בגליל</div></div></div>
+   <div class="main"><div class="q">מה אפשר לבשל עם עוף ותפוחי אדמה?</div>
+    <div class="a">אפשר להכין עוף בתנור עם תפוחי אדמה: מתבלים, מסדרים בתבנית, ואופים כשעה ב-200 מעלות…<div class="tools"><span>⧉</span><span>👍</span><span style="position:relative">↻${HS(3,'top:-6px;inset-inline-end:-38px')}</span></div></div>
+    <div class="inp">${HS(1,'top:-14px;inset-inline-start:40%')}<span>כתבו הודעה…</span><div class="send">↑${HS(2,'top:-18px;inset-inline-start:-14px')}</div></div></div></div>${HSINFO}`)},
+ {sim:'ex1',r:()=>SIM('ex1','מסך 3.6 · תרגול','עכשיו תורכם!','כתבו בקשה, והסימולטור ייתן לכם משוב מיד.','במקרר שלכם יש: ביצים, גבינה צהובה, עגבניות, פלפל, חצי בצל ושמנת. כתבו בקשה ל-AI שתעזור לכם להחליט מה להכין לארוחת ערב.','הבקשה שלכם:')},
+ {r:()=>T('מסך 3.7','לא מתחילים מאפס',`<p>התשובה הראשונה לא מתאימה? לא צריך לכתוב הכול מחדש. ה-AI זוכר את מה שנאמר באותה שיחה, אז אפשר פשוט להמשיך: ״תקצר״, ״בלי תנור״, ״בטון יותר חם״, ״תן עוד 3 אפשרויות״. זה כמו לדייק הזמנה מול מלצר.</p>
+  <div class="scene"><div class="bub ai">מתכון לפשטידה: 12 שלבים, 45 דקות בתנור…</div><div class="bub me">״תקצר ל-3 שלבים.״</div><div class="bub ai">1. מערבבים. 2. יוצקים לתבנית. 3. אופים. ✓</div></div>`)},
+ {sim:'ex2',r:()=>SIM('ex2','מסך 3.8 · תרגול','דייקו את התשובה','','ביקשתם מתכון, וה-AI נתן לכם מתכון לפשטידה: 12 שלבים, 45 דקות בתנור. אבל אין לכם תנור, ויש לכם רק רבע שעה. כתבו הודעת המשך שתתקן את התשובה – בלי לכתוב את כל הבקשה מחדש.','הודעת ההמשך שלכם:','<div class="prev"><small>התשובה הקודמת של ה-AI:</small>פשטידת ירקות בשמנת: מחממים תנור ל-180 מעלות, מערבבים ביצים, שמנת וגבינה… (12 שלבים, כ-45 דקות אפייה)</div>')},
+ {q:5},{q:6},
+ {r:()=>T('מסך 3.11','מה לקחנו מכאן',SUM(['בקשה טובה = הקשר + משימה + פורמט.','אפשר לדייק בשיחה, בלי להתחיל מחדש.','אין פרומפט ״מושלם״: מנסים, בודקים ומשפרים.']))}
+]},
+{n:4,title:'ארגז הכלים: איזה כלי מתאים לאיזו משימה?',min:9,screens:[
+ {r:()=>T('מסך 4.1','כמו במטבח',`<p>במטבח לא חותכים לחם עם כף ולא מערבבים מרק עם סכין. גם בעולם ה-AI יש כלים שונים למשימות שונות. נכיר שלושה סוגים מרכזיים:</p>
+  <div class="drawer">${[['💬','צ׳אט טקסט'],['🎨','יצירת תמונות'],['📄','סיכום מסמכים']].map(d=>`<div><span aria-hidden="true">${d[0]}</span>${d[1]}</div>`).join('')}</div>
+  <p>יש כלים שמשלבים כמה יכולות באותו מקום, ויש כלים שמתמחים בדבר אחד. מה שחשוב הוא להבין מה כל סוג יודע לעשות.</p>`)},
+ {hs:{1:['כרטיסי הצעות','לא יודעים איך להתחיל? לחיצה על הצעה כותבת בשבילכם תחילת בקשה.'],2:['תיבת ההקלדה','כאן כותבים, כמו שלמדנו: הקשר + משימה + פורמט.'],3:['מיקרופון','ברוב הכלים אפשר גם לדבר במקום להקליד.']},
+  r:()=>T('מסך 4.2','צ׳אט טקסט',`<p>הכלי שכבר הכרתם. מתאים לניסוח הודעות ומכתבים, להסברים פשוטים, לתכנון (טיול, תפריט, לוח זמנים) ולסיעור מוחות. כמעט כל משימה שמתחילה ב״תעזור לי לכתוב״ או ״תן לי רעיונות״ מתאימה לו.</p>
+  <div class="mock"><div class="hd">✦ עוזר AI</div><div class="main" style="min-height:220px;justify-content:center;text-align:center"><div style="font-size:20px;font-weight:700">במה אפשר לעזור היום?</div>
+   <div class="chips" style="justify-content:center">${HS(1,'top:-16px;inset-inline-start:-6px')}<span>עזור לי לכתוב…</span><span>תכנן לי…</span><span>תסביר לי בפשטות…</span></div>
+   <div class="inp" style="margin-top:12px">${HS(2,'top:-14px;inset-inline-start:30%')}<span>כתבו הודעה…</span><div class="mic">🎤${HS(3,'top:-18px;inset-inline-start:-12px')}</div><div class="send">↑</div></div></div></div>${HSINFO}`)},
+ {hs:{1:['שדה התיאור','מתארים מה רואים, באיזה סגנון ובאילו צבעים. ככל שמפרטים יותר, התוצאה מדויקת יותר.'],2:['בחירת יחס','לפי היעד: לאורך לסטורי, מרובע לפוסט, לרוחב למצגת.'],3:['ארבע הגרסאות','בכל פעם נוצרות כמה אפשרויות. בוחרים את המתאימה או מבקשים שינוי.'],4:['ספרו את הנרות!','ביקשנו 7 נרות, ופה יש 6. פרטים כמו מספרים, ידיים וטקסט לפעמים יוצאים לא נכון.'],5:['כפתור הורדה','שומרים את התמונה למכשיר.']},
+  r:()=>T('מסך 4.3','יצירת תמונות',`<p>כאן מתארים במילים תמונה שאתם רוצים, וה-AI יוצר אותה: איור להזמנה, תמונה לפוסט, רעיון לעיצוב חדר. שימו לב: טקסט בתוך תמונה ופרטים קטנים לפעמים יוצאים משובשים.</p>
+  <div class="mock"><div class="hd">✦ יוצר תמונות</div><div class="main">
+   <div class="inp" style="margin:0">${HS(1,'top:-14px;inset-inline-start:20%')}<span style="color:#1b2033">איור צבעוני ושמח של עוגת יום הולדת עם 7 נרות, בסגנון ציור ילדים, רקע תכלת</span></div>
+   <div class="ratio" style="padding-inline-start:38px">${HS(2,'top:-4px;inset-inline-start:0')}<span class="on">מרובע</span><span>לאורך</span><span>לרוחב</span></div>
+   <div class="imggrid">${HS(3,'top:-14px;inset-inline-end:-8px')}${[['#bfe3ff','#ff8fb1',7],['#c9f0ff','#ffb35c',7],['#d6e9ff','#9b7bff',7],['#b8ddff','#5fd0a0',6]].map((c,i)=>`<div class="cake" style="background:${c[0]}"><div class="body" style="background:${c[1]}"><div class="cand">${'<i></i>'.repeat(c[2])}</div></div>${i===3?HS(4,'top:4px;inset-inline-start:4px'):''}</div>`).join('')}</div>
+   <div style="display:flex;justify-content:flex-end"><span class="file" style="background:#3a4bb0;color:#fff;border:0">⬇ הורדה${HS(5,'top:-16px;inset-inline-start:-16px')}</span></div></div></div>${HSINFO}`)},
+ {hs:{1:['אייקון האטב','כאן מצרפים קובץ: PDF, Word או תמונה של מסמך.'],2:['כרטיס הקובץ שצורף','כך יודעים שהקובץ עלה. ה-AI יקרא אותו לפני שיענה.'],3:['השאלה','אפשר לבקש סיכום כללי, או לשאול שאלה ממוקדת על המסמך.'],4:['ההפניה לעמוד','כשיש הפניה לעמוד, כדאי לפתוח ולוודא שזה באמת כתוב שם.']},
+  r:()=>T('מסך 4.4','סיכום מסמכים',`<p>מצרפים קובץ – מכתב ארוך, חוברת הוראות או פרוטוקול – ומבקשים סיכום או שואלים עליו שאלה. זה חוסך המון זמן קריאה. אבל: לפני שמצרפים מסמך, בודקים שאין בו מידע אישי רגיש. 🔒 על זה נרחיב במודול הבא.</p>
+  <div class="mock"><div class="hd">✦ עוזר AI</div><div class="main">
+   <div class="q" style="display:grid;gap:6px"><span class="file">${HS(2,'top:-14px;inset-inline-end:-14px')}<span class="pdf">PDF</span>הוראות_מכונת_כביסה.pdf</span><span style="position:relative">איך מפעילים תוכנית כביסה קצרה למגבות?${HS(3,'top:-4px;inset-inline-end:-40px')}</span></div>
+   <div class="a">1. בוחרים ״תוכנית מהירה״ בבורר. 2. מכוונים ל-40 מעלות. 3. לוחצים ״התחל״. <b style="position:relative">(עמוד 14 בחוברת)${HS(4,'top:-4px;inset-inline-end:-36px')}</b></div>
+   <div class="inp"><div class="mic" aria-label="צירוף קובץ">⧉${HS(1,'top:-18px;inset-inline-start:-12px')}</div><span>כתבו הודעה…</span><div class="send">↑</div></div></div></div>${HSINFO}`)},
+ {match:true,r:()=>T('מסך 4.5','התאימו משימה לכלי',`<p>בחרו משימה, ואז לחצו על הכלי שמתאים לה.</p><div class="match"><div class="tasks" id="mt"></div><div class="bins">${[['chat','💬 צ׳אט'],['img','🎨 תמונות'],['doc','📄 מסמכים']].map(b=>`<button class="bin" data-b="${b[0]}"><b>${b[1]}</b></button>`).join('')}</div><div class="mfb" id="mfb" aria-live="polite"></div></div>`)},
+ {sim:'ex3',r:()=>SIM('ex3','מסך 4.6 · תרגול','טיול של יום אחד','','בשבת הקרובה אתם רוצים לצאת לטיול של יום אחד. כתבו בקשה ל-AI שיעזור לכם לתכנן אותו.','הבקשה שלכם:')},
+ {sim:'ex4',r:()=>SIM('ex4','מסך 4.7 · תרגול','סיכום מכתב ארוך','','קיבלתם מהעירייה מכתב ארוך. בקשו מה-AI לסכם לכם אותו כך שתדעו מה חשוב.','הבקשה שלכם:',`<details class="letter" open><summary>המכתב מהעירייה (בדיוני)</summary><p style="margin:0">תושבים יקרים, עיריית נווה כרמים מתכבדת לעדכן כי במסגרת שדרוג תשתיות המים ברחובות הדקל, הזית והגפן, יבוצעו עבודות בין התאריכים 5–19 בחודש. בימים 8 ו-9 בחודש תהיה הפסקת מים מתוכננת בין השעות 08:00–16:00. במהלך העבודות תיסגר החנייה בצד הזוגי של רחוב הדקל, ותושבים מתבקשים לפנות את רכביהם עד ה-4 בחודש. תושבים עם צרכים רפואיים מיוחדים מתבקשים לפנות למוקד 106 עד ה-3 בחודש לתיאום אספקת מים. אנו מתנצלים על אי-הנוחות ומודים לכם על שיתוף הפעולה.</p></details>`)},
+ {q:7},{q:8},
+ {r:()=>T('מסך 4.10','מה לקחנו מכאן',SUM(['צ׳אט – לכתיבה, הסבר, תכנון ורעיונות.','יצירת תמונות – מתארים במילים ומקבלים איור.','סיכום מסמכים – מצרפים קובץ ושואלים עליו, אחרי שבודקים שאין בו מידע רגיש.']))}
+]},
+{n:5,title:'ראש פתוח, עין בוחנת: אימות, פרטיות והטיות',min:8,screens:[
+ {r:()=>T('מסך 5.1','שלושה הרגלים',`<p>AI הוא כלי מצוין, והאחריות על מה שעושים איתו נשארת שלנו. במודול הזה נכיר שלושה הרגלים של משתמש חכם:</p>
+  <div class="drawer" style="background:var(--card2);border-bottom:0">${[['🔍','בודקים','עובדות חשובות'],['🔒','שומרים','על מידע אישי'],['⚖','שואלים','אם התשובה מאוזנת']].map(d=>`<div style="background:var(--card);color:var(--ink)"><span aria-hidden="true">${d[0]}</span>${d[1]}<br><small class="muted" style="font-weight:400">${d[2]}</small></div>`).join('')}</div>`)},
+ {r:()=>T('מסך 5.2','רמזור הבטיחות',`<p>צפו בסרטון: מה משתפים עם AI, ומה לא.</p>${VID(4,'סרטון 4: רמזור הבטיחות',['לפני ששולחים ל-AI – עוצרים לשנייה ומסתכלים על הרמזור.','ירוק – חופשי לשתף: שאלות כלליות, מתכונים, רעיונות לטיול, הודעה בלי פרטים מזהים.','צהוב – משתפים, ובודקים: בריאות, כסף, זכויות. שואלים כדי להבין, ולפני שמחליטים בודקים עם רופא, רוקח, בנק או אתר רשמי.','אדום – לא משתפים, לעולם: תעודת זהות, כרטיס אשראי, סיסמאות, מידע רפואי מזהה. במקום הפרט כותבים [סוגריים] ומשלימים לבד בסוף.','AI מציע – אתם מחליטים.'])}`)},
+ {r:()=>T('מסך 5.3','איך בודקים?',`<p>קיבלתם עובדה חשובה – מועד, סכום, חוק או מידע על תרופה? שלוש דרכים לבדוק:</p>
+  <div class="cards3">${[['באתר רשמי','משרד ממשלתי, עירייה, קופת חולים.'],['בשני מקורות שונים','שמסכימים ביניהם.'],['אצל איש מקצוע','רוקח, רופא, עורך דין.']].map((c,i)=>`<div class="card"><span class="num">${i+1}</span><div><b>${c[0]}</b><br><span class="muted">${c[1]}</span></div></div>`).join('')}</div>
+  <p><b>טיפ:</b> אפשר לבקש מה-AI מקור, אבל תמיד פותחים אותו ובודקים שהוא קיים.</p>`)},
+ {hs:{1:['הסכום המדויק','מספרים שקבועים בחוק משתנים מדי פעם, ו-AI עלול להכיר גרסה ישנה. בודקים באתר רשמי.'],2:['המילה ״תמיד״','מילים כמו ״תמיד״ או ״בכל מקרה״ הן סימן להאט. במציאות יש כמעט תמיד תנאים וחריגים.'],3:['סוף התשובה, בלי מקור','אין כאן מקור. אפשר לבקש: ״מה המקור למידע?״, ולפתוח את הקישור שמתקבל.'],4:['ההערה בתחתית','גם הכלים עצמם מזהירים שהם עלולים לטעות. כדאי לקחת את זה ברצינות.']},
+  r:()=>T('מסך 5.4','תרגילו עין בוחנת',`<p>לפניכם תשובה של AI. לחצו על הנקודות המהבהבות כדי לגלות מה כדאי לבדוק.</p>
+  <div class="mock"><div class="hd">✦ עוזר AI</div><div class="main"><div class="q">מה הזכויות שלי כשמשלוח מגיע באיחור?</div>
+   <div class="a">לפי החוק, מגיע לכם פיצוי של <b style="position:relative">2,800 ₪${HS(1,'top:-30px;inset-inline-start:0')}</b> על כל איחור במשלוח. <b style="position:relative">החברה חייבת לפצות אתכם תמיד${HS(2,'top:-30px;inset-inline-start:30%')}</b>, בלי קשר לסיבת האיחור. מומלץ לפנות לשירות הלקוחות ולדרוש את הפיצוי.<span style="position:relative;display:block;height:4px">${HS(3,'top:-4px;inset-inline-end:-6px')}</span></div>
+   <div style="text-align:center;font-size:11px;color:#7a809a;position:relative">עוזר AI עלול לטעות. כדאי לבדוק מידע חשוב.${HS(4,'top:-8px;inset-inline-start:2px')}</div></div></div>
+  <p class="note">תשובה לדוגמה, לצורך תרגול. הסכום והטענות בה אינם מידע אמיתי.</p>${HSINFO}`)},
+ {hs:{1:['״שמור היסטוריית שיחות״','בחלק מהכלים אפשר לכבות את שמירת השיחות. שם האפשרות שונה מכלי לכלי.'],2:['״שימוש בשיחות לשיפור המודל״','כאן מחליטים אם החברה רשאית ללמוד מהשיחות שלכם. כדאי לבדוק מה מוגדר.'],3:['״מחק שיחה״','אפשר למחוק שיחה שכבר התקיימה.']},
+  r:()=>T('מסך 5.5','מה לא משתפים',`<p>מה שאתם כותבים ל-AI עלול להישמר אצל החברה שמפעילה את הכלי. לכן לא משתפים:</p>
+  <ul class="nolist"><li>מספר תעודת זהות</li><li>פרטי כרטיס אשראי וחשבון בנק</li><li>סיסמאות</li><li>מידע רפואי מזהה</li><li>מסמכים סודיים מהעבודה</li></ul>
+  <p><b>כלל אצבע:</b> כתבו רק מה שהייתם מוכנים שיופיע על לוח מודעות.</p>
+  <div class="mock"><div class="hd">✦ הגדרות › פרטיות ונתונים</div><div class="main">
+   <div class="tog">${HS(1,'top:-12px;inset-inline-start:-10px')}<span>שמור היסטוריית שיחות</span><span class="sw"></span></div>
+   <div class="tog">${HS(2,'top:-12px;inset-inline-start:-10px')}<span>שימוש בשיחות לשיפור המודל</span><span class="sw"></span></div>
+   <div class="tog">${HS(3,'top:-12px;inset-inline-start:-10px')}<span>מחיקת שיחה</span><span class="del">מחק שיחה</span></div></div></div>${HSINFO}`)},
+ {sim:'ex5',r:()=>SIM('ex5','מסך 5.6 · תרגול','נקו את הבקשה','','מרים כתבה את הבקשה הזו, אבל עוד לא שלחה. שכתבו אותה כך שלא יהיה בה שום פרט מזהה – אבל שה-AI עדיין יוכל לעזור. (כל הפרטים בדיוניים.)','הבקשה של מרים – ערכו אותה:')},
+ {r:()=>T('מסך 5.7','הטיות',`<p>AI למד מטקסטים שכתבו בני אדם, ולכן הוא עלול לחזור על דעות קדומות או סטריאוטיפים. למשל, כשמבקשים ממנו לתאר ״מנהל בית חולים״, הוא עלול לתאר תמיד גבר.</p><p>מה עושים? שמים לב, מבקשים נקודות מבט נוספות (״תציג גם צד שני״), ומפעילים שיקול דעת.</p>
+  <button class="scale" id="scale" aria-pressed="false"><div class="beam"></div><div class="post"></div><div style="margin-top:10px">לחצו כדי ״להציג גם צד שני״</div></button>`),
+  init:el=>{const s=el.querySelector('#scale');s.onclick=()=>{s.classList.toggle('on');s.setAttribute('aria-pressed',s.classList.contains('on'));s.lastElementChild.textContent=s.classList.contains('on')?'✓ עכשיו התמונה מאוזנת יותר':'לחצו כדי ״להציג גם צד שני״';};}},
+ {q:9},{q:10},
+ {r:()=>T('בדיקה סופית','מבחן קצר על כל הקורס',`<p>שלוש שאלות אחרונות, שמחברות את כל מה שלמדנו. בהצלחה!</p><div class="card" style="text-align:center;font-size:40px" aria-hidden="true">✦ ✦ ✦</div>`)},
+ {q:11},{q:12},{q:13},
+ {last:true,r:()=>`<div class="final"><div class="medal" aria-hidden="true">✓</div><h1>כל הכבוד, סיימתם!</h1>
+  <div class="score" id="finalScore"></div>
+  <p>עכשיו אתם יודעים מה זה AI ואיך הוא עובד, איך מנסחים בקשה טובה, איזה כלי מתאים לכל משימה, ואיך שומרים על עצמכם.</p>
+  <p><b>הצעד הבא:</b> נסו השבוע משימה אחת אמיתית מהחיים שלכם – וזכרו: הקשר, משימה, פורמט, ובדיקה.</p>
+  <button class="btn" id="toMenu">לתפריט הקורס</button><p class="credit">פותח על ידי הדר בן שוע - למידה במרחב הדיגיטלי</p></div>`,
+  init:el=>{const f=Object.keys(Q).filter(k=>Q[k].final);const ok=f.filter(k=>firstTry[k]).length;el.querySelector('#finalScore').textContent=`במבחן הסופי ענית נכון בניסיון הראשון על ${ok} מתוך ${f.length} שאלות`;el.querySelector('#toMenu').onclick=()=>{done[5]=1;store.set('aic-done',done);home();};}}
+]}
+];
+
+let cur={m:null,i:0};const answered={},firstTry={},tried={};
+const done=store.get('aic-done',{});
+const mod=()=>MODULES.find(m=>m.n===cur.m);
+
+function home(){
+  cur.m=null;$('top').hidden=true;$('nav').hidden=true;
+  $('stage').innerHTML=`<img class="logo" src="logo.png" alt="הדר בן שוע – מעצבים במרחב הדיגיטלי"><section class="hero"><div class="orbit" aria-hidden="true"><div class="ring" style="width:150px;height:150px"></div><div class="ring" style="width:250px;height:250px"></div><div class="ring" style="width:360px;height:360px"></div><div class="dot" style="top:38px;right:30%"></div><div class="dot" style="bottom:28px;left:24%;background:var(--gold);box-shadow:0 0 12px var(--gold)"></div><div class="dot" style="top:90px;left:12%"></div><div class="core">AI</div></div>
+   <div><h1>מבוא לבינה מלאכותית</h1><p class="muted">קורס קצר למתחילים גמורים: מה זה AI, איך מדברים איתו, ואיך משתמשים בו בחוכמה ובבטחה. חמישה מודולים, כ-40 דקות בסך הכול.</p></div></section>
+   <ul class="mods">${MODULES.map(m=>`<li class="card mod ${done[m.n]?'done':''}"><span class="n">${done[m.n]?'✓':m.n}</span><span class="t"><b>${m.title}</b><small>${m.min} דקות · ${m.screens.length} מסכים</small></span><button class="btn" data-m="${m.n}">${done[m.n]?'שוב':'התחילו'}</button></li>`).join('')}</ul><p class="credit">פותח על ידי הדר בן שוע - למידה במרחב הדיגיטלי</p>`;
+  $('stage').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>start(+b.dataset.m));
+  scrollTo(0,0);
+}
+function start(n){cur={m:n,i:0};$('top').hidden=false;$('nav').hidden=false;$('modNum').textContent=n;show();}
+function show(){
+  const S=mod().screens,s=S[cur.i],el=$('stage');
+  $('barFill').style.width=((cur.i+1)/S.length*100)+'%';
+  $('stepTxt').textContent=`${cur.i+1} מתוך ${S.length}`;
+  $('prevBtn').disabled=cur.i===0;
+  const lastMod=cur.m===MODULES.length;
+  $('nextBtn').textContent=cur.i===S.length-1?(lastMod?'סיום ✓':'למודול הבא ←'):'הבא ←';
+  $('nextBtn').hidden=!!s.last;
+  el.innerHTML=s.q?renderQ(s.q):s.r();
+  if(s.hs) initHS(el,s.hs);
+  if(s.init) s.init(el);
+  if(s.q) initQ(el,s.q);
+  if(s.sim) initSim(el,s.sim);
+  if(s.match) initMatch(el);
+  $('nextBtn').disabled=!!(s.q&&!answered[s.q]);
+  scrollTo(0,0);
+}
+function initHS(el,map){
+  el.querySelectorAll('.hs').forEach(b=>b.onclick=e=>{e.stopPropagation();const [t,d]=map[b.dataset.h];b.classList.add('seen');el.querySelector('#hsinfo').innerHTML=`<b>${b.dataset.h}. ${t}</b><p style="margin:6px 0 0">${d}</p>`;});
+}
+function renderQ(id){
+  const q=Q[id];
+  return `<div class="scr"><div class="kicker">${q.final?'בדיקה סופית · ':''}שאלת תרחיש ${id}</div><p class="q-text">${q.text}</p><div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-i="${i}"><span>${'אבגד'[i]}. ${o[0]}</span><div class="fb" hidden></div></button>`).join('')}</div></div>`;
+}
+function initQ(el,id){
+  const q=Q[id];
+  el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    const o=q.opts[+b.dataset.i],fb=b.querySelector('.fb');
+    if(!tried[id]){tried[id]=1;firstTry[id]=!!o[1];}
+    b.classList.add(o[1]?'right':'wrong');fb.hidden=false;
+    fb.innerHTML=`<b>${o[1]?'✓ נכון!':'✗ לא בדיוק.'}</b> ${o[2]}`;
+    if(o[1]){answered[id]=true;$('nextBtn').disabled=false;}
+  });
+}
+function initSim(el,id){
+  const ex=EXERCISES[id];let attempts=0;const state={flags:{}};
+  const out=el.querySelector('#sfb'),ta=el.querySelector('#simIn');
+  if(ex.prefill){ta.value=ex.prefill;ta.style.minHeight='230px';}
+  const rs=el.querySelector('#simReset');if(rs) rs.onclick=()=>{ta.value=ex.prefill;out.innerHTML='';};
+  const at=el.querySelector('#attachBtn');
+  if(at) at.onclick=()=>{state.flags.attached=!state.flags.attached;at.classList.toggle('on',state.flags.attached);at.classList.remove('pulse');at.setAttribute('aria-pressed',state.flags.attached);at.textContent=state.flags.attached?'📎 המכתב מצורף ✓':'📎 צרף את המכתב';};
+  const box=(cls,txt)=>`<div class="box ${cls}">${txt}</div>`;
+  const hint=c=>box('hint','💡 '+c.hint);
+  el.querySelector('#simGo').onclick=()=>{
+    const ev=evaluate(ex,ta.value,state),f=feedback(ex,ev);let h='';
+    if(f.kind==='short') h=box('hint','זו התחלה! בקשה קצרה כזו תקבל תשובה כללית. נסו להוסיף עוד פרטים.');
+    else if(f.kind==='success') h=box('good','<b>'+ex.praise+'</b>')+`<div class="out"><div class="who">✦ עוזר AI</div>${ex.output}</div><p class="note">${ex.note}</p>`+f.warn.map(hint).join('');
+    else if(f.kind==='special'){
+      if(typeof f.msg==='string') h=box('hint',f.msg); else h=f.msg.boxes.map(b=>box(b[0],b[1])).join('');
+      h+=f.warn.map(hint).join('');
+      if(at&&!state.flags.attached) at.classList.add('pulse');
+    }
+    else if(f.kind==='focus') h=f.hints.map(hint).join('')+f.warn.map(hint).join('');
+    else h=box('','כמעט! ✨ הבקשה שלכם כבר כוללת:<div class="found">'+f.found.map(x=>`<span>✓ ${x}</span>`).join('')+'</div>')+f.hints.map(hint).join('')+f.warn.map(hint).join('');
+    if(f.kind!=='success'){attempts++;if(attempts>=3) el.querySelector('#simEx').hidden=false;}
+    out.innerHTML=h;
+  };
+  el.querySelector('#simEx').onclick=()=>{out.innerHTML=`<div class="example"><b>בקשה לדוגמה:</b><br>${ex.example}<div class="legend"><span class="l1">הקשר</span><span class="l2">משימה</span><span class="l3">פורמט</span></div></div>`;};
+}
+function initMatch(el){
+  const tasks=[['ניסוח הודעה לוועד הבית על רעש בלילות','chat','זו משימת כתיבה. איזה כלי עוזר לנסח?'],['אִיוּר להזמנה ליום הולדת 70','img','התוצאה כאן היא משהו שרואים, לא קוראים.'],['סיכום חוברת הוראות של מכונת כביסה','doc','יש כאן קובץ קיים שצריך לקרוא. מה עושים עם קובץ?'],['רעיונות לפעילות עם הנכדים בחופש','chat','כאן מחפשים רעיונות. איפה מבקשים ״תן לי כמה הצעות״?'],['רעיון לעיצוב לוגו לעסק קטן של עוגות','img','רוצים לראות איך זה ייראה. איזה כלי יוצר תמונה?'],['מה הוחלט בפרוטוקול של אסיפת ההורים','doc','התשובה נמצאת בתוך מסמך. איזה כלי יודע לקרוא מסמכים?']];
+  let sel=null,placed=0;const mt=el.querySelector('#mt'),fb=el.querySelector('#mfb');
+  mt.innerHTML=tasks.map((t,i)=>`<button class="task" data-i="${i}" aria-pressed="false">${t[0]}</button>`).join('');
+  mt.querySelectorAll('.task').forEach(b=>b.onclick=()=>{sel=+b.dataset.i;mt.querySelectorAll('.task').forEach(x=>{x.classList.toggle('sel',x===b);x.setAttribute('aria-pressed',x===b);});fb.textContent='עכשיו לחצו על הכלי המתאים.';});
+  el.querySelectorAll('.bin').forEach(b=>b.onclick=()=>{
+    if(sel===null){fb.textContent='קודם בחרו משימה מהרשימה.';return;}
+    const t=tasks[sel];
+    if(t[1]===b.dataset.b){const s=document.createElement('small');s.textContent='✓ '+t[0];b.appendChild(s);mt.querySelector(`[data-i="${sel}"]`).remove();sel=null;placed++;fb.innerHTML=placed===tasks.length?'<b style="color:var(--ok)">כל הכבוד! התאמתם את כל המשימות. 🎉</b>':'<span style="color:var(--ok)">נכון!</span>';}
+    else fb.innerHTML='💡 '+t[2];
+  });
+}
+$('nextBtn').onclick=()=>{const S=mod().screens;if(cur.i<S.length-1){cur.i++;show();}else{done[cur.m]=1;store.set('aic-done',done);if(cur.m<MODULES.length)start(cur.m+1);else home();}};
+$('prevBtn').onclick=()=>{if(cur.i>0){cur.i--;show();}};
+$('menuBtn').onclick=home;
+home();
+}
+</script>
+</body>
+</html>
