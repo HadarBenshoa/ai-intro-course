@@ -1,0 +1,4 @@
+node_modules/
+source/video/out*/
+source/narration/mix*.m4a
+source/narration/music*.wav

@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><style>
+@font-face{font-family:R;src:url(node_modules/@fontsource/rubik/files/rubik-hebrew-700-normal.woff2);font-weight:700}
+@font-face{font-family:R;src:url(node_modules/@fontsource/rubik/files/rubik-hebrew-400-normal.woff2);font-weight:400}
+@font-face{font-family:R;src:url(node_modules/@fontsource/rubik/files/rubik-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:R;src:url(node_modules/@fontsource/rubik/files/rubik-latin-400-normal.woff2);font-weight:400}
+html,body{margin:0;width:1200px;height:630px;overflow:hidden;font-family:R}
+body{background:radial-gradient(circle at 30% 50%,#26336e 0,#0a0f24 65%);color:#eef1ff;position:relative}
+i{position:absolute;border-radius:50%;background:#fff}
+.core{position:absolute;left:150px;top:175px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6d6,#ffd27a 45%,#d9902f);box-shadow:0 0 120px #ffd27a88;display:grid;place-items:center;font-weight:700;font-size:96px;color:#3b2500}
+.ring{position:absolute;border:2px dashed #8fb4ff55;border-radius:50%}
+.txt{position:absolute;right:70px;top:110px;width:600px;text-align:right}
+h1{font-size:76px;line-height:1.05;margin:0 0 18px}
+p{font-size:32px;color:#ffd27a;margin:0 0 34px}
+.logo{background:#fff;border-radius:22px;padding:4px 14px;display:inline-block;box-shadow:0 10px 40px #0007}
+.logo img{display:block;height:150px}
+</style></head><body>
+<div class="ring" style="left:90px;top:115px;width:400px;height:400px"></div>
+<div class="ring" style="left:20px;top:45px;width:540px;height:540px"></div>
+<div class="core">AI</div>
+<div class="txt"><h1>מבוא לבינה מלאכותית</h1><p>קורס דיגיטלי למתחילים · 5 מודולים</p><div class="logo"><img src="logo_crop.png"></div></div>
+<script>let s=3;const r=()=>(s=s*16807%2147483647)/2147483647;for(let k=0;k<70;k++){const e=document.createElement('i');const z=1+r()*2.5;e.style.cssText=`left:${r()*1200}px;top:${r()*630}px;width:${z}px;height:${z}px;opacity:${.2+r()*.7}`;document.body.prepend(e)}</script>
+</body></html>

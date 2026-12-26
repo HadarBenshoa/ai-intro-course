@@ -1,0 +1,30 @@
+[
+ {
+  "out": "g_v1.wav",
+  "voice": "Puck",
+  "style": "Director's notes: You are a narrator for a short educational video for adult beginners. Speak in a natural, calm, everyday conversational voice, like a friendly teacher explaining to one person. Moderate energy, not excited, not dramatic, no exaggerated enthusiasm. Clear diction, relaxed natural pace. Each line below is a separate sentence: read them in order and leave a clear pause of about one second between lines. Do not read the line breaks or any numbers that are not in the text.",
+  "temperature": 0.6,
+  "text": "השעה שש בערב, ובמקרר יש עוף, תפוחי אדמה ובצל. מה לבשל?\nבחיפוש מקבלים רשימת קישורים, ואת התשובה עוד צריך למצוא בתוכם.\nבצ'אט של בינה מלאכותית שואלים את אותה שאלה, ומקבלים תשובה מוכנה. ואפשר גם להמשיך לשאול.\nהחיפוש מוצא, והבינה המלאכותית כותבת. זה נוח מאוד, אבל גם היא יכולה לטעות.\nבינה מלאכותית היא כלי עזר, ולא תחליף לשיקול הדעת שלכם."
+ },
+ {
+  "out": "g_v2.wav",
+  "voice": "Puck",
+  "style": "Director's notes: You are a narrator for a short educational video for adult beginners. Speak in a natural, calm, everyday conversational voice, like a friendly teacher explaining to one person. Moderate energy, not excited, not dramatic, no exaggerated enthusiasm. Clear diction, relaxed natural pace. Each line below is a separate sentence: read them in order and leave a clear pause of about one second between lines. Do not read the line breaks or any numbers that are not in the text.",
+  "temperature": 0.6,
+  "text": "איך בינה מלאכותית יודעת מה לענות?\nבכל שלב היא בוחרת את המילה הסבירה ביותר להמשך. מילה אחרי מילה.\nוככה נבנית תשובה.\nוכשהיא לא יודעת? היא ממשיכה לבחור מילים סבירות, וממציאה סופרת ושנה.\nנשמע נכון, זה לא תמיד נכון. פרטים חשובים בודקים במקור נוסף."
+ },
+ {
+  "out": "g_v3.wav",
+  "voice": "Puck",
+  "style": "Director's notes: You are a narrator for a short educational video for adult beginners. Speak in a natural, calm, everyday conversational voice, like a friendly teacher explaining to one person. Moderate energy, not excited, not dramatic, no exaggerated enthusiasm. Clear diction, relaxed natural pace. Each line below is a separate sentence: read them in order and leave a clear pause of about one second between lines. Do not read the line breaks or any numbers that are not in the text.",
+  "temperature": 0.6,
+  "text": "אבי רוצה לחגוג יום נישואים, ומבקש רעיונות.\nהתשובה? כללית מדי.\nהפעם הוא מוסיף הקשר: נשואים עשרים וחמש שנה, אשתו אוהבת טבע ושקט, והתקציב עד חמש מאות שקל.\nמשימה: שלושה רעיונות לבילוי. ופורמט: טבלה עם עלות משוערת.\nוהפעם, תשובה שמתאימה בדיוק.\nהקשר, משימה ופורמט. זה כל הסוד."
+ },
+ {
+  "out": "g_v4.wav",
+  "voice": "Puck",
+  "style": "Director's notes: You are a narrator for a short educational video for adult beginners. Speak in a natural, calm, everyday conversational voice, like a friendly teacher explaining to one person. Moderate energy, not excited, not dramatic, no exaggerated enthusiasm. Clear diction, relaxed natural pace. Each line below is a separate sentence: read them in order and leave a clear pause of about one second between lines. Do not read the line breaks or any numbers that are not in the text.",
+  "temperature": 0.6,
+  "text": "לפני ששולחים, עוצרים לשנייה.\nירוק: שאלות כלליות, מתכונים ורעיונות. חופשי לשתף.\nצהוב: בריאות, כסף וזכויות. שואלים כדי להבין, ומאמתים לפני שמחליטים.\nאדום: תעודת זהות, כרטיס אשראי וסיסמאות. לא משתפים, לעולם.\nבמקום הפרט, כותבים סוגריים, ומשלימים לבד בסוף.\nהבינה המלאכותית מציעה, ואתם מחליטים."
+ }
+]
