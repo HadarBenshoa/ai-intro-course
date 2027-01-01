@@ -394,6 +394,7 @@ const EXERCISES={
 // ENGINE END
 </script>
 
+<script src="cert/scores.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -604,6 +605,7 @@ const MODULES=[
   <div class="score" id="finalScore"></div>
   <p>עכשיו אתם יודעים מה זה AI ואיך הוא עובד, איך מנסחים בקשה טובה, איזה כלי מתאים לכל משימה, ואיך שומרים על עצמכם.</p>
   <p><b>הצעד הבא:</b> נסו השבוע משימה אחת אמיתית מהחיים שלכם – וזכרו: הקשר, משימה, פורמט, ובדיקה.</p>
+  <p><a class="btn" href="certificate.html" style="text-decoration:none;display:inline-block">לתעודת הסיום</a></p>
   <button class="btn" id="toMenu">לתפריט הקורס</button><p class="credit">פותח על ידי הדר בן שוע - למידה במרחב הדיגיטלי</p></div>`,
   init:el=>{const f=Object.keys(Q).filter(k=>Q[k].final);const ok=f.filter(k=>firstTry[k]).length;el.querySelector('#finalScore').textContent=`במבחן הסופי ענית נכון בניסיון הראשון על ${ok} מתוך ${f.length} שאלות`;el.querySelector('#toMenu').onclick=()=>{done[5]=1;store.set('aic-done',done);home();};}}
 ]}
@@ -617,11 +619,14 @@ function home(){
   cur.m=null;$('top').hidden=true;$('nav').hidden=true;
   $('stage').innerHTML=`<img class="logo" src="logo.png" alt="הדר בן שוע – מעצבים במרחב הדיגיטלי"><section class="hero"><div class="orbit" aria-hidden="true"><div class="ring" style="width:150px;height:150px"></div><div class="ring" style="width:250px;height:250px"></div><div class="ring" style="width:360px;height:360px"></div><div class="dot" style="top:38px;right:30%"></div><div class="dot" style="bottom:28px;left:24%;background:var(--gold);box-shadow:0 0 12px var(--gold)"></div><div class="dot" style="top:90px;left:12%"></div><div class="core">AI</div></div>
    <div><h1>מבוא לבינה מלאכותית</h1><p class="muted">קורס קצר למתחילים גמורים: מה זה AI, איך מדברים איתו, ואיך משתמשים בו בחוכמה ובבטחה. חמישה מודולים, כ-40 דקות בסך הכול.</p></div></section>
-   <ul class="mods">${MODULES.map(m=>`<li class="card mod ${done[m.n]?'done':''}"><span class="n">${done[m.n]?'✓':m.n}</span><span class="t"><b>${m.title}</b><small>${m.min} דקות · ${m.screens.length} מסכים</small></span><button class="btn" data-m="${m.n}">${done[m.n]?'שוב':'התחילו'}</button></li>`).join('')}</ul><p class="credit">פותח על ידי הדר בן שוע - למידה במרחב הדיגיטלי</p>`;
+   <ul class="mods">${MODULES.map(m=>`<li class="card mod ${done[m.n]?'done':''}"><span class="n">${done[m.n]?'✓':m.n}</span><span class="t"><b>${m.title}</b><small>${m.min} דקות · ${m.screens.length} מסכים</small></span><button class="btn" data-m="${m.n}">${done[m.n]?'שוב':'התחילו'}</button></li>`).join('')}</ul><p><a class="btn" href="certificate.html" style="text-decoration:none;display:inline-block">תעודת סיום</a></p><p class="muted">התעודה ניתנת למי שענו על השאלות בכל המודולים, בציון 80 ומעלה.</p><p class="credit">פותח על ידי הדר בן שוע - למידה במרחב הדיגיטלי</p>`;
   $('stage').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>start(+b.dataset.m));
   scrollTo(0,0);
 }
-function start(n){cur={m:n,i:0};$('top').hidden=false;$('nav').hidden=false;$('modNum').textContent=n;show();}
+/* ציון המודול, לתעודת הסיום: נשמר כשכל השאלות במודול נענו */
+const modQ=m=>m.screens.filter(s=>s.q).map(s=>s.q);
+function saveScore(){const qs=modQ(mod());if(qs.every(q=>answered[q]))CERT.put('aic-scores',MODULES.map(m=>m.n),cur.m,CERT.percent(qs.map(q=>CERT.points(tried[q]))));}
+function start(n){cur={m:n,i:0};modQ(mod()).forEach(q=>{delete answered[q];delete tried[q];});$('top').hidden=false;$('nav').hidden=false;$('modNum').textContent=n;show();}
 function show(){
   const S=mod().screens,s=S[cur.i],el=$('stage');
   $('barFill').style.width=((cur.i+1)/S.length*100)+'%';
@@ -650,10 +655,11 @@ function initQ(el,id){
   const q=Q[id];
   el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
     const o=q.opts[+b.dataset.i],fb=b.querySelector('.fb');
-    if(!tried[id]){tried[id]=1;firstTry[id]=!!o[1];}
+    if(!tried[id])firstTry[id]=!!o[1];
+    if(!answered[id]){tried[id]=(tried[id]||0)+1;if(o[1]){answered[id]=true;saveScore();}}
     b.classList.add(o[1]?'right':'wrong');fb.hidden=false;
     fb.innerHTML=`<b>${o[1]?'✓ נכון!':'✗ לא בדיוק.'}</b> ${o[2]}`;
-    if(o[1]){answered[id]=true;$('nextBtn').disabled=false;}
+    if(o[1])$('nextBtn').disabled=false;
   });
 }
 function initSim(el,id){
@@ -696,7 +702,7 @@ function initMatch(el){
 $('nextBtn').onclick=()=>{const S=mod().screens;if(cur.i<S.length-1){cur.i++;show();}else{done[cur.m]=1;store.set('aic-done',done);if(cur.m<MODULES.length)start(cur.m+1);else home();}};
 $('prevBtn').onclick=()=>{if(cur.i>0){cur.i--;show();}};
 $('menuBtn').onclick=home;
-home();
+const want=location.hash.match(/^#m([1-5])$/);want?start(+want[1]):home();
 }
 </script>
 </body>
